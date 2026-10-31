@@ -176,16 +176,19 @@ def lernen_starten():
     try:
         auswahl = int(auswahl)
 
-        # Wenn letzte Option gewählt wurde → alle Kategorien
-        if auswahl == len(kategorien) + 1:
-            gewaehlte_kategorie = "ALLE"
-        else:
-            # sonst gewählte Kategorie aus Liste nehmen
-            gewaehlte_kategorie = kategorien[auswahl - 1]
+    except ValueError:
+        print("Bitte eine gültige Zahl eingeben.")
+        return
 
-    except (ValueError, IndexError):
+    if auswahl < 1 or auswahl > len(kategorien) + 1:
         print("Ungültige Auswahl.")
         return
+
+    if auswahl == len(kategorien) + 1:
+        gewaehlte_kategorie = "ALLE"
+
+    else:
+        gewaehlte_kategorie = kategorien[auswahl - 1]
 
     gefilterte_vokabeln = []
 
