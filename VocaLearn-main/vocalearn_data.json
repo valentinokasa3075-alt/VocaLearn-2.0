@@ -1,0 +1,608 @@
+[
+    {
+        "frage": "Hund",
+        "antwort": "dog",
+        "kategorie": "Englisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Katze",
+        "antwort": "cat",
+        "kategorie": "Englisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Fenster",
+        "antwort": "window",
+        "kategorie": "Englisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Tisch",
+        "antwort": "table",
+        "kategorie": "Englisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Stuhl",
+        "antwort": "chair",
+        "kategorie": "Englisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Straße",
+        "antwort": "street",
+        "kategorie": "Englisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Stadt",
+        "antwort": "city",
+        "kategorie": "Englisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Flughafen",
+        "antwort": "airport",
+        "kategorie": "Englisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Krankenhaus",
+        "antwort": "hospital",
+        "kategorie": "Englisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Zeitung",
+        "antwort": "newspaper",
+        "kategorie": "Englisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Zug",
+        "antwort": "train",
+        "kategorie": "Englisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Bahnhof",
+        "antwort": "station",
+        "kategorie": "Englisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Lehrer",
+        "antwort": "teacher",
+        "kategorie": "Englisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Schüler",
+        "antwort": "student",
+        "kategorie": "Englisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Familie",
+        "antwort": "family",
+        "kategorie": "Englisch",
+        "niveau": "B1"
+    },
+
+    {
+        "frage": "Erfahrung",
+        "antwort": "experience",
+        "kategorie": "Englisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Entscheidung",
+        "antwort": "decision",
+        "kategorie": "Englisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Möglichkeit",
+        "antwort": "opportunity",
+        "kategorie": "Englisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Verbesserung",
+        "antwort": "improvement",
+        "kategorie": "Englisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Verantwortung",
+        "antwort": "responsibility",
+        "kategorie": "Englisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Entwicklung",
+        "antwort": "development",
+        "kategorie": "Englisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Kenntnisse",
+        "antwort": "knowledge",
+        "kategorie": "Englisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Umgebung",
+        "antwort": "environment",
+        "kategorie": "Englisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Verhalten",
+        "antwort": "behavior",
+        "kategorie": "Englisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Leistung",
+        "antwort": "performance",
+        "kategorie": "Englisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Forschung",
+        "antwort": "research",
+        "kategorie": "Englisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Kommunikation",
+        "antwort": "communication",
+        "kategorie": "Englisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Veränderung",
+        "antwort": "change",
+        "kategorie": "Englisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Zusammenarbeit",
+        "antwort": "cooperation",
+        "kategorie": "Englisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Unterstützung",
+        "antwort": "support",
+        "kategorie": "Englisch",
+        "niveau": "B2"
+    },
+
+    {
+        "frage": "Hund",
+        "antwort": "chien",
+        "kategorie": "Französisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Katze",
+        "antwort": "chat",
+        "kategorie": "Französisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Fenster",
+        "antwort": "fenêtre",
+        "kategorie": "Französisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Tisch",
+        "antwort": "table",
+        "kategorie": "Französisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Stuhl",
+        "antwort": "chaise",
+        "kategorie": "Französisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Straße",
+        "antwort": "rue",
+        "kategorie": "Französisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Stadt",
+        "antwort": "ville",
+        "kategorie": "Französisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Flughafen",
+        "antwort": "aéroport",
+        "kategorie": "Französisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Krankenhaus",
+        "antwort": "hôpital",
+        "kategorie": "Französisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Zeitung",
+        "antwort": "journal",
+        "kategorie": "Französisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Zug",
+        "antwort": "train",
+        "kategorie": "Französisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Bahnhof",
+        "antwort": "gare",
+        "kategorie": "Französisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Lehrer",
+        "antwort": "professeur",
+        "kategorie": "Französisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Schüler",
+        "antwort": "élève",
+        "kategorie": "Französisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Familie",
+        "antwort": "famille",
+        "kategorie": "Französisch",
+        "niveau": "B1"
+    },
+
+    {
+        "frage": "Erfahrung",
+        "antwort": "expérience",
+        "kategorie": "Französisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Entscheidung",
+        "antwort": "décision",
+        "kategorie": "Französisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Möglichkeit",
+        "antwort": "possibilité",
+        "kategorie": "Französisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Verbesserung",
+        "antwort": "amélioration",
+        "kategorie": "Französisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Verantwortung",
+        "antwort": "responsabilité",
+        "kategorie": "Französisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Entwicklung",
+        "antwort": "développement",
+        "kategorie": "Französisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Kenntnisse",
+        "antwort": "connaissances",
+        "kategorie": "Französisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Umgebung",
+        "antwort": "environnement",
+        "kategorie": "Französisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Verhalten",
+        "antwort": "comportement",
+        "kategorie": "Französisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Leistung",
+        "antwort": "performance",
+        "kategorie": "Französisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Forschung",
+        "antwort": "recherche",
+        "kategorie": "Französisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Kommunikation",
+        "antwort": "communication",
+        "kategorie": "Französisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Veränderung",
+        "antwort": "changement",
+        "kategorie": "Französisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Zusammenarbeit",
+        "antwort": "coopération",
+        "kategorie": "Französisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Unterstützung",
+        "antwort": "soutien",
+        "kategorie": "Französisch",
+        "niveau": "B2"
+    },
+    {
+         "frage": "Buch",
+        "antwort": "book",
+        "kategorie": "Englisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Auto",
+        "antwort": "car",
+        "kategorie": "Englisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Freund",
+        "antwort": "friend",
+        "kategorie": "Englisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Arbeit",
+        "antwort": "work",
+        "kategorie": "Englisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Essen",
+        "antwort": "food",
+        "kategorie": "Englisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Getränk",
+        "antwort": "drink",
+        "kategorie": "Englisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Computer",
+        "antwort": "computer",
+        "kategorie": "Englisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Telefon",
+        "antwort": "phone",
+        "kategorie": "Englisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Wetter",
+        "antwort": "weather",
+        "kategorie": "Englisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Musik",
+        "antwort": "music",
+        "kategorie": "Englisch",
+        "niveau": "B1"
+    },
+
+    {
+        "frage": "Fähigkeit",
+        "antwort": "ability",
+        "kategorie": "Englisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Vorteil",
+        "antwort": "advantage",
+        "kategorie": "Englisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Herausforderung",
+        "antwort": "challenge",
+        "kategorie": "Englisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Lösung",
+        "antwort": "solution",
+        "kategorie": "Englisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Fortschritt",
+        "antwort": "progress",
+        "kategorie": "Englisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Einfluss",
+        "antwort": "influence",
+        "kategorie": "Englisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Vergleich",
+        "antwort": "comparison",
+        "kategorie": "Englisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Beschreibung",
+        "antwort": "description",
+        "kategorie": "Englisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Ergebnis",
+        "antwort": "result",
+        "kategorie": "Englisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Erfolg",
+        "antwort": "success",
+        "kategorie": "Englisch",
+        "niveau": "B2"
+    },
+
+    {
+        "frage": "Buch",
+        "antwort": "livre",
+        "kategorie": "Französisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Auto",
+        "antwort": "voiture",
+        "kategorie": "Französisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Freund",
+        "antwort": "ami",
+        "kategorie": "Französisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Arbeit",
+        "antwort": "travail",
+        "kategorie": "Französisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Essen",
+        "antwort": "nourriture",
+        "kategorie": "Französisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Getränk",
+        "antwort": "boisson",
+        "kategorie": "Französisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Computer",
+        "antwort": "ordinateur",
+        "kategorie": "Französisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Telefon",
+        "antwort": "téléphone",
+        "kategorie": "Französisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Wetter",
+        "antwort": "temps",
+        "kategorie": "Französisch",
+        "niveau": "B1"
+    },
+    {
+        "frage": "Musik",
+        "antwort": "musique",
+        "kategorie": "Französisch",
+        "niveau": "B1"
+    },
+
+    {
+        "frage": "Fähigkeit",
+        "antwort": "capacité",
+        "kategorie": "Französisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Vorteil",
+        "antwort": "avantage",
+        "kategorie": "Französisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Herausforderung",
+        "antwort": "défi",
+        "kategorie": "Französisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Lösung",
+        "antwort": "solution",
+        "kategorie": "Französisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Fortschritt",
+        "antwort": "progrès",
+        "kategorie": "Französisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Einfluss",
+        "antwort": "influence",
+        "kategorie": "Französisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Vergleich",
+        "antwort": "comparaison",
+        "kategorie": "Französisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Beschreibung",
+        "antwort": "description",
+        "kategorie": "Französisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Ergebnis",
+        "antwort": "résultat",
+        "kategorie": "Französisch",
+        "niveau": "B2"
+    },
+    {
+        "frage": "Erfolg",
+        "antwort": "succès",
+        "kategorie": "Französisch",
+        "niveau": "B2"
+    }
+]
