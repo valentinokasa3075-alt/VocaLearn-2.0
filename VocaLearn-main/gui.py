@@ -26,7 +26,7 @@ def starte_gui():
         text="📚 VocaLearn 2.0",
         font=("Arial", 26, "bold"),
         bg="#1e1e2e",
-        fg="white"
+        fg="#ffffff"
     )
     titel.pack(pady=30)
 
@@ -36,7 +36,7 @@ def starte_gui():
         text="Willkommen bei VocaLearn!",
         font=("Arial", 15),
         bg="#1e1e2e",
-        fg="white"
+        fg="#ffffff"
     )
     begruessung.pack(pady=10)
 
@@ -55,16 +55,19 @@ def starte_gui():
         else:
             befehl = funktion_kommt
 
-        button = tk.Button(
+        button = tk.Label(
             fenster,
             text=text,
             font=("Arial", 13),
             width=25,
             height=2,
             bg="#45475a",
-            fg="white",
-            command=befehl
+            fg="#ffffff",
+            cursor="hand2"
         )
+
+        # Beim Anklicken die zugehörige Funktion ausführen
+        button.bind("<Button-1>", lambda event, funktion=befehl: funktion())
 
         button.pack(pady=8)
 
