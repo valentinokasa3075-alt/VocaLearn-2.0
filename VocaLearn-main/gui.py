@@ -1,3 +1,4 @@
+from email.mime import text
 import tkinter as tk
 from tkinter import messagebox
 
@@ -9,6 +10,44 @@ def funktion_kommt():
         "Diese Funktion wird als Nächstes entwickelt."
     )
 
+# Fenster für die Vokabelverwaltung öffnen
+def vokabelverwaltung_oeffnen():
+    fenster = tk.Toplevel()
+    fenster.title("Vokabeln verwalten")
+    fenster.geometry("500x400")
+    fenster.configure(bg="#1e1e2e")
+
+    # Überschrift für die Vokabelverwaltung
+    titel = tk.Label(
+        fenster,
+        text="📖 Vokabelverwaltung",
+        font=("Arial", 20, "bold"),
+        bg="#1e1e2e",
+        fg="#ffffff"
+    )
+    titel.pack(pady=25)
+
+    # Buttons für die Vokabelverwaltung
+    buttons = [
+        "➕ Vokabel hinzufügen",
+        "📋 Vokabeln anzeigen",
+        "🗑️ Vokabel löschen"
+    ]
+
+    for text in buttons:
+        button = tk.Button(
+            fenster,
+            text=text,
+            font=("Arial", 12),
+            width=25,
+            height=2,
+            bg="#45475a",
+            fg="#ffffff",
+            cursor="hand2",
+            command=funktion_kommt
+        )
+
+        button.pack(pady=10)
 
 # Grafische Benutzeroberfläche starten
 def starte_gui():
@@ -52,6 +91,10 @@ def starte_gui():
 
         if text == "❌ Beenden":
             befehl = fenster.destroy
+
+        elif text == "📖 Vokabeln verwalten":
+            befehl = vokabelverwaltung_oeffnen
+
         else:
             befehl = funktion_kommt
 
