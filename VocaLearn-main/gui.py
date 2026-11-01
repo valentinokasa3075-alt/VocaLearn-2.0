@@ -349,6 +349,10 @@ def vokabel_loeschen():
             # Ausgewählte Zeile aus der Tabelle entfernen
             tabelle.delete(auswahl[0])
 
+            # Nummerierung aktualisieren
+            for nummer, eintrag in enumerate(tabelle.get_children(), start=1):
+                tabelle.set(eintrag, "Nr.", nummer)
+
             # Anzahl der Vokabeln aktualisieren
             anzahl_label.config(
                 text=f"Gespeicherte Vokabeln: {len(vokabeln)}"
@@ -359,9 +363,6 @@ def vokabel_loeschen():
                 "Erfolgreich",
                 "Die Vokabel wurde gelöscht!"
             )
-
-            # Fenster schliessen
-            fenster.destroy()
 
     # Löschbutton erstellen
     loeschen_button = tk.Button(
