@@ -1,561 +1,226 @@
-from email.mime import text
 import tkinter as tk
-from tkinter import messagebox, ttk
+from tkinter import ttk
 from datenbank import lade_vokabeln, speichere_vokabeln
 
 
-# Funktion für noch nicht entwickelte Funktionen
-def funktion_kommt():
-    messagebox.showinfo(
-        "VocaLearn 2.0",
-        "Diese Funktion wird als Nächstes entwickelt."
-    )
+# Eine einzige Anwendung mit mehreren Ansichten statt mehreren Fenstern.
+class VocaLearnGUI:
+    def __init__(self):
+        self.fenster = tk.Tk()
+        self.fenster.title("VocaLearn 2.0")
+        self.fenster.geometry("820x570")
+        self.fenster.minsize(700, 500)
+        self.fenster.configure(bg="#1e1e2e")
 
-def vokabel_hinzufuegen():
-    # Neues Fenster erstellen
-    fenster = tk.Toplevel()
-    fenster.title("Vokabel hinzufügen")
-    fenster.geometry("450x550")
-    fenster.configure(bg="#1e1e2e")
+        # In diesem Bereich werden die Seiten ausgetauscht.
+        self.inhalt = tk.Frame(self.fenster, bg="#1e1e2e")
+        self.inhalt.pack(fill="both", expand=True, padx=25, pady=20)
 
-    # Überschrift
-    titel = tk.Label(
-        fenster,
-        text="➕ Neue Vokabel hinzufügen",
-        font=("Arial", 16, "bold"),
-        fg="white",
-        bg="#1e1e2e"
-    )
-    titel.pack(pady=20)
+        self.hauptmenue()
 
-    # Eingabefeld für die Vokabel
-    vokabel_label = tk.Label(
-        fenster,
-        text="Neue Vokabel:",
-        font=("Arial", 12),
-        fg="white",
-        bg="#1e1e2e"
-    )
-    vokabel_label.pack(pady=(10, 5))
+    def neue_seite(self, ueberschrift, zurueck=None):
+        # Vorherige Ansicht entfernen: Das Hauptfenster bleibt bestehen.
+        for widget in self.inhalt.winfo_children():
+            widget.destroy()
 
-    vokabel_eingabe = tk.Entry(
-        fenster,
-        font=("Arial", 12),
-        width=30
-    )
-    vokabel_eingabe.pack(pady=5)
+        tk.Label(
+            self.inhalt, text=ueberschrift, font=("Arial", 23, "bold"),
+            bg="#1e1e2e", fg="white"
+        ).pack(pady=(12, 22))
 
-    #Eingabefeld für die Übersetzung
-    uebersetzung_label = tk.Label(
-        fenster,
-        text="Übersetzung:",
-        font=("Arial", 12),
-        fg="white",
-        bg="#1e1e2e"
-    )
-    uebersetzung_label.pack(pady=(10, 5))
+        # Jede Seite hat eine eigene Zeile für Hinweise und Fehlermeldungen.
+        self.hinweis = tk.Label(
+            self.inhalt, text="", font=("Arial", 11),
+            bg="#1e1e2e", fg="#a6e3a1", wraplength=700
+        )
+        self.hinweis.pack(side="bottom", pady=(10, 0))
 
-    uebersetzung_eingabe = tk.Entry(
-    fenster,
-        font=("Arial", 12),
-        width=30
-    )
-    uebersetzung_eingabe.pack(pady=5)
-
-        # Kategorie auswählen
-    kategorie_label = tk.Label(
-        fenster,
-        text="Kategorie:",
-        font=("Arial", 12),
-        fg="white",
-        bg="#1e1e2e"
-    )
-    kategorie_label.pack(pady=(10, 5))
-
-    # Variable für die ausgewählte Kategorie
-    kategorie_auswahl = tk.StringVar(value="Englisch")
-
-    # Dropdown-Menü erstellen
-    kategorie_dropdown = tk.OptionMenu(
-        fenster,
-        kategorie_auswahl,
-        "Englisch",
-        "Französisch"
-    )
-    kategorie_dropdown.config(
-        font=("Arial", 12),
-        width=25,
-        bg="#45475a",
-        fg="white",
-        activebackground="#585b70",
-        activeforeground="white",
-        highlightthickness=0
-    )
-    kategorie_dropdown.pack(pady=5)
-
-        # Niveau auswählen
-    niveau_label = tk.Label(
-        fenster,
-        text="Niveau:",
-        font=("Arial", 12),
-        fg="white",
-        bg="#1e1e2e"
-    )
-    niveau_label.pack(pady=(10, 5))
-
-    # Variable für das ausgewählte Niveau
-    niveau_auswahl = tk.StringVar(value="B1")
-
-    # Dropdown-Menü erstellen
-    niveau_dropdown = tk.OptionMenu(
-        fenster,
-        niveau_auswahl,
-        "B1",
-        "B2"
-    )
-    niveau_dropdown.config(
-        font=("Arial", 12),
-        width=25,
-        bg="#45475a",
-        fg="white",
-        activebackground="#585b70",
-        activeforeground="white",
-        highlightthickness=0
-    )
-    niveau_dropdown.pack(pady=5)
-
-    # Neue Vokabel speichern
-    def neue_vokabel_speichern():
-
-        # Eingaben auslesen
-        vokabel = vokabel_eingabe.get().strip()
-        uebersetzung = uebersetzung_eingabe.get().strip()
-        kategorie = kategorie_auswahl.get()
-        niveau = niveau_auswahl.get()
-
-        # Prüfen, ob beide Felder ausgefüllt sind
-        if not vokabel or not uebersetzung:
-            messagebox.showwarning(
-                "Fehlende Eingabe",
-                "Bitte Vokabel und Übersetzung eingeben."
+        if zurueck is not None:
+            self.button("← Zurück", zurueck, breite=13).pack(
+                side="bottom", pady=(15, 0)
             )
-            return
 
-        # Bestehende Vokabeln laden
-        vokabeln = lade_vokabeln()
+    def meldung(self, text, fehler=False):
+        self.hinweis.config(text=text, fg="#f38ba8" if fehler else "#a6e3a1")
 
-        # Neue Vokabel erstellen
-        neue_vokabel = {
-            "frage": vokabel,
-            "antwort": uebersetzung,
-            "kategorie": kategorie,
-            "niveau": niveau
-        }
-
-        # Zur Liste hinzufügen
-        vokabeln.append(neue_vokabel)
-
-        # In der JSON-Datei speichern
-        speichere_vokabeln(vokabeln)
-
-        # Erfolgsmeldung
-        messagebox.showinfo(
-            "Erfolgreich",
-            "Die Vokabel wurde gespeichert!"
+    def button(self, text, befehl, breite=27):
+        return tk.Button(
+            self.inhalt, text=text, command=befehl,
+            font=("Arial", 12), width=breite, height=2,
+            bg="#45475a", fg="white", activebackground="#585b70"
         )
 
-        # Eingabefelder leeren
-        vokabel_eingabe.delete(0, tk.END)
-        uebersetzung_eingabe.delete(0, tk.END)
+    def hauptmenue(self):
+        self.neue_seite("📚 VocaLearn 2.0")
+        tk.Label(
+            self.inhalt, text="Willkommen bei VocaLearn!",
+            font=("Arial", 14), bg="#1e1e2e", fg="white"
+        ).pack(pady=(0, 20))
 
-    # Button zum Speichern der Vokabel
-    speichern_button = tk.Button(
-        fenster,
-        text="💾 Vokabel speichern",
-        font=("Arial", 12),
-        width=25,
-        height=2,
-        bg="#45475a",
-        fg="white",
-        cursor="hand2",
-        command=neue_vokabel_speichern
-    )
-    speichern_button.pack(pady=20)
+        self.button("📖 Vokabeln verwalten", self.vokabelverwaltung).pack(pady=8)
+        self.button("🎯 Lernen starten", self.lernen_info).pack(pady=8)
+        self.button("📊 Lernstatistiken", self.statistik_info).pack(pady=8)
+        self.button("❌ Beenden", self.fenster.destroy).pack(pady=8)
 
-# Fenster zum Anzeigen der Vokabeln
-def vokabeln_anzeigen():
+    def vokabelverwaltung(self):
+        self.neue_seite("📖 Vokabelverwaltung", self.hauptmenue)
+        self.button("➕ Vokabel hinzufügen", self.vokabel_hinzufuegen).pack(pady=9)
+        self.button("📋 Vokabeln anzeigen", self.vokabeln_anzeigen).pack(pady=9)
+        self.button("🗑️ Vokabel löschen", self.vokabel_loeschen).pack(pady=9)
 
-    # Neues Fenster erstellen
-    fenster = tk.Toplevel()
-    fenster.title("Vokabeln anzeigen")
-    fenster.geometry("600x500")
-    fenster.configure(bg="#1e1e2e")
+    def vokabel_hinzufuegen(self):
+        self.neue_seite("➕ Vokabel hinzufügen", self.vokabelverwaltung)
 
-    # Überschrift
-    titel = tk.Label(
-        fenster,
-        text="📋 Gespeicherte Vokabeln",
-        font=("Arial", 20, "bold"),
-        fg="white",
-        bg="#1e1e2e"
-    )
-    titel.pack(pady=25)
+        def beschriftung(text):
+            tk.Label(
+                self.inhalt, text=text, font=("Arial", 12),
+                bg="#1e1e2e", fg="white"
+            ).pack(pady=(8, 3))
 
-    # Gespeicherte Vokabeln aus der JSON-Datei laden
-    vokabeln = lade_vokabeln()
+        beschriftung("Vokabel / Frage:")
+        frage_eingabe = tk.Entry(self.inhalt, font=("Arial", 12), width=34)
+        frage_eingabe.pack()
 
-    # Anzahl der gespeicherten Vokabeln anzeigen
-    anzahl_label = tk.Label(
-        fenster,
-        text=f"Gespeicherte Vokabeln: {len(vokabeln)}",
-        font=("Arial", 12),
-        fg="white",
-        bg="#1e1e2e"
-    )
-    anzahl_label.pack(pady=10)
+        beschriftung("Übersetzung / Antwort:")
+        antwort_eingabe = tk.Entry(self.inhalt, font=("Arial", 12), width=34)
+        antwort_eingabe.pack()
 
-    # Tabelle für gespeicherte Vokabeln erstellen
-    tabelle = ttk.Treeview(
-        fenster,
-        columns=("Nr.", "Vokabel", "Übersetzung", "Kategorie", "Niveau"),
-        show="headings"
-    )
-
-    #Spaltenüberschriften festlegen
-    tabelle.heading("Nr.", text="Nr.")
-    tabelle.heading("Vokabel", text="Vokabel")
-    tabelle.heading("Übersetzung", text="Übersetzung")
-    tabelle.heading("Kategorie", text="Kategorie")
-    tabelle.heading("Niveau", text="Niveau")
-
-    # Spaltenbreiten 
-    tabelle.column("Nr.", width=40, anchor="center", stretch=False)
-    tabelle.column("Vokabel", width=140)
-    tabelle.column("Übersetzung", width=140)
-    tabelle.column("Kategorie", width=120)
-    tabelle.column("Niveau", width=80)
-
-    # Scrollbar für die Tabelle erstellen
-    scrollbar = ttk.Scrollbar(
-        fenster,
-        orient="vertical",
-        command=tabelle.yview
-    )
-
-    # Scrollbar mit der Tabelle verbinden
-    tabelle.configure(yscrollcommand=scrollbar.set)
-
-    # Tabelle und Scrollbar anzeigen
-    scrollbar.pack(side="right", fill="y", pady=10)
-
-    tabelle.pack(
-        side="left",
-        padx=(20, 0),
-        pady=10,
-        fill="both",
-        expand=True
-    )
-    
-
-    # Gespeicherte Vokabeln in die Tabelle einfügen
-    for nummer, vokabel in enumerate(vokabeln, start=1):
-        tabelle.insert(
-            "",
-            tk.END,
-            values=(
-                nummer,
-                vokabel["frage"],
-                vokabel["antwort"],
-                vokabel["kategorie"],
-                vokabel["niveau"]
-            )
+        beschriftung("Sprache:")
+        kategorie = ttk.Combobox(
+            self.inhalt, values=["Englisch", "Französisch"], state="readonly", width=31
         )
+        kategorie.set("Englisch")
+        kategorie.pack()
 
-# Fenster zum Löschen von Vokabeln
-def vokabel_loeschen():
-
-    # Neues Fenster erstellen
-    fenster = tk.Toplevel()
-    fenster.title("Vokabel löschen")
-    fenster.geometry("600x500")
-    fenster.configure(bg="#1e1e2e")
-
-    # Überschrift
-    titel = tk.Label(
-        fenster,
-        text="🗑️ Vokabel löschen",
-        font=("Arial", 20, "bold"),
-        fg="white",
-        bg="#1e1e2e"
-    )
-    titel.pack(pady=25)
-
-    # Gespeicherte Vokabeln laden
-    vokabeln = lade_vokabeln()
-
-    # Anzahl der Vokabeln anzeigen
-    anzahl_label = tk.Label(
-        fenster,
-        text=f"Gespeicherte Vokabeln: {len(vokabeln)}",
-        font=("Arial", 12),
-        fg="white",
-        bg="#1e1e2e"
-    )
-    anzahl_label.pack(pady=10)
-
-        # Bereich für den Löschbutton
-    button_bereich = tk.Frame(
-        fenster,
-        bg="#1e1e2e"
-    )
-    button_bereich.pack(side="bottom", fill="x", pady=10)
-
-        # Sicherheitsabfrage vor dem Löschen
-    def ausgewaehlte_vokabel_loeschen():
-
-        # Prüfen, ob eine Vokabel ausgewählt wurde
-        auswahl = tabelle.selection()
-
-        if not auswahl:
-            messagebox.showwarning(
-                "Keine Auswahl",
-                "Bitte wähle zuerst eine Vokabel aus."
-            )
-            return
-
-        # Informationen der ausgewählten Vokabel auslesen
-        werte = tabelle.item(auswahl[0], "values")
-
-        nummer = int(werte[0])
-        vokabel = werte[1]
-        uebersetzung = werte[2]
-
-        # Sicherheitsabfrage anzeigen
-        bestaetigung = messagebox.askyesno(
-            "Vokabel löschen",
-            f"Möchtest du die Vokabel Nr. {nummer}\n"
-            f"{vokabel} → {uebersetzung}\n"
-            "wirklich löschen?"
+        beschriftung("Niveau:")
+        niveau = ttk.Combobox(
+            self.inhalt, values=["B1", "B2"], state="readonly", width=31
         )
+        niveau.set("B1")
+        niveau.pack()
 
-        if bestaetigung:
+        def speichern():
+            frage = frage_eingabe.get().strip()
+            antwort = antwort_eingabe.get().strip()
+            if not frage or not antwort:
+                self.meldung("Bitte beide Eingabefelder ausfüllen.", fehler=True)
+                return
 
-            # Ausgewählte Vokabel aus der Liste entfernen
-            del vokabeln[nummer - 1]
+            vokabeln = lade_vokabeln()
+            # Wie im Hauptprogramm: gleiche Vokabel nicht doppelt speichern.
+            for eintrag in vokabeln:
+                if (eintrag["frage"].casefold() == frage.casefold()
+                        and eintrag["antwort"].casefold() == antwort.casefold()
+                        and eintrag["kategorie"] == kategorie.get()
+                        and eintrag["niveau"] == niveau.get()):
+                    self.meldung("Diese Vokabel ist bereits vorhanden.", fehler=True)
+                    return
 
-            # Aktualisierte Liste speichern
+            vokabeln.append({
+                "frage": frage,
+                "antwort": antwort,
+                "kategorie": kategorie.get(),
+                "niveau": niveau.get()
+            })
             speichere_vokabeln(vokabeln)
+            frage_eingabe.delete(0, tk.END)
+            antwort_eingabe.delete(0, tk.END)
+            self.meldung("Vokabel erfolgreich gespeichert!")
+            frage_eingabe.focus_set()
 
-            # Ausgewählte Zeile aus der Tabelle entfernen
-            tabelle.delete(auswahl[0])
+        self.button("💾 Vokabel speichern", speichern).pack(pady=16)
+        frage_eingabe.focus_set()
 
-            # Nummerierung aktualisieren
-            for nummer, eintrag in enumerate(tabelle.get_children(), start=1):
-                tabelle.set(eintrag, "Nr.", nummer)
+    def tabelle_erstellen(self, vokabeln):
+        # Gemeinsame Tabelle für Anzeigen und Löschen.
+        bereich = tk.Frame(self.inhalt)
+        bereich.pack(fill="both", expand=True, pady=5)
 
-            # Anzahl der Vokabeln aktualisieren
-            anzahl_label.config(
-                text=f"Gespeicherte Vokabeln: {len(vokabeln)}"
+        spalten = ("Nr.", "Vokabel", "Übersetzung", "Kategorie", "Niveau")
+        tabelle = ttk.Treeview(bereich, columns=spalten, show="headings", selectmode="browse")
+        for spalte in spalten:
+            tabelle.heading(spalte, text=spalte)
+            tabelle.column(spalte, width=100, anchor="center")
+        tabelle.column("Nr.", width=45, stretch=False)
+        tabelle.column("Vokabel", width=160)
+        tabelle.column("Übersetzung", width=160)
+
+        scrollbar = ttk.Scrollbar(bereich, orient="vertical", command=tabelle.yview)
+        tabelle.configure(yscrollcommand=scrollbar.set)
+        scrollbar.pack(side="right", fill="y")
+        tabelle.pack(side="left", fill="both", expand=True)
+
+        for nr, eintrag in enumerate(vokabeln, start=1):
+            tabelle.insert("", tk.END, values=(
+                nr, eintrag["frage"], eintrag["antwort"],
+                eintrag["kategorie"], eintrag["niveau"]
+            ))
+        return tabelle
+
+    def vokabeln_anzeigen(self):
+        self.neue_seite("📋 Gespeicherte Vokabeln", self.vokabelverwaltung)
+        vokabeln = lade_vokabeln()
+        tk.Label(
+            self.inhalt, text=f"Gespeicherte Vokabeln: {len(vokabeln)}",
+            bg="#1e1e2e", fg="white", font=("Arial", 12)
+        ).pack(pady=(0, 10))
+        self.tabelle_erstellen(vokabeln)
+
+    def vokabel_loeschen(self):
+        self.neue_seite("🗑️ Vokabel löschen", self.vokabelverwaltung)
+        vokabeln = lade_vokabeln()
+        anzahl = tk.Label(
+            self.inhalt, text=f"Gespeicherte Vokabeln: {len(vokabeln)}",
+            bg="#1e1e2e", fg="white", font=("Arial", 12)
+        )
+        anzahl.pack(pady=(0, 10))
+        tabelle = self.tabelle_erstellen(vokabeln)
+
+        # Sicherheitsabfrage direkt auf dieser Seite, ohne Popup-Fenster.
+        bestaetigen = tk.Frame(self.inhalt, bg="#1e1e2e")
+        bestaetigen.pack(pady=8)
+
+        def entfernen():
+            auswahl = tabelle.selection()
+            if not auswahl:
+                self.meldung("Bitte zuerst eine Vokabel auswählen.", fehler=True)
+                return
+            nummer = int(tabelle.item(auswahl[0], "values")[0]) - 1
+            if nummer >= len(vokabeln):
+                self.meldung("Auswahl nicht mehr gültig.", fehler=True)
+                return
+            self.meldung(f"Wirklich '{vokabeln[nummer]['frage']}' löschen?")
+            for widget in bestaetigen.winfo_children():
+                widget.destroy()
+
+            def ja_loeschen():
+                del vokabeln[nummer]
+                speichere_vokabeln(vokabeln)
+                # Tabelle nach erfolgreichem Löschen vollständig neu aufbauen.
+                self.vokabel_loeschen()
+                self.meldung("Vokabel wurde gelöscht.")
+
+            tk.Button(bestaetigen, text="Ja, löschen", command=ja_loeschen).pack(
+                side="left", padx=8
+            )
+            tk.Button(bestaetigen, text="Abbrechen", command=lambda: self.vokabel_loeschen()).pack(
+                side="left", padx=8
             )
 
-            # Erfolgsmeldung anzeigen
-            messagebox.showinfo(
-                "Erfolgreich",
-                "Die Vokabel wurde gelöscht!"
-            )
+        self.button("🗑️ Ausgewählte Vokabel löschen", entfernen).pack(pady=3)
 
-    # Löschbutton erstellen
-    loeschen_button = tk.Button(
-        button_bereich,
-        text="🗑️ Ausgewählte Vokabel löschen",
-        font=("Arial", 12),
-        width=28,
-        height=2,
-        bg="#45475a",
-        fg="white",
-        cursor="hand2",
-        command=ausgewaehlte_vokabel_loeschen
-    )
-    loeschen_button.pack()
+    def lernen_info(self):
+        self.neue_seite("🎯 Lernen starten", self.hauptmenue)
+        self.meldung("Den Lernmodus verbinden wir im nächsten Schritt mit der GUI.")
 
-    # Tabelle zum Auswählen einer Vokabel
-    tabelle = ttk.Treeview(
-        fenster,
-        columns=("Nr.", "Vokabel", "Übersetzung", "Kategorie", "Niveau"),
-        show="headings",
-        selectmode="browse"
-    )
+    def statistik_info(self):
+        self.neue_seite("📊 Lernstatistiken", self.hauptmenue)
+        self.meldung("Die Statistikansicht bauen wir nach dem Lernmodus ein.")
 
-    # Spaltenüberschriften
-    tabelle.heading("Nr.", text="Nr.")
-    tabelle.heading("Vokabel", text="Vokabel")
-    tabelle.heading("Übersetzung", text="Übersetzung")
-    tabelle.heading("Kategorie", text="Kategorie")
-    tabelle.heading("Niveau", text="Niveau")
-
-    # Spaltenbreiten
-    tabelle.column("Nr.", width=40, anchor="center", stretch=False)
-    tabelle.column("Vokabel", width=140)
-    tabelle.column("Übersetzung", width=140)
-    tabelle.column("Kategorie", width=120)
-    tabelle.column("Niveau", width=80)
-
-    # Scrollbar für die Tabelle erstellen
-    scrollbar = ttk.Scrollbar(
-        fenster,
-        orient="vertical",
-        command=tabelle.yview
-    )
-
-    # Scrollbar mit der Tabelle verbinden
-    tabelle.configure(yscrollcommand=scrollbar.set)
-
-    # Tabelle und Scrollbar anzeigen
-    scrollbar.pack(side="right", fill="y", pady=10)
-
-    tabelle.pack(
-        side="left",
-        padx=(20, 0),
-        pady=10,
-        fill="both",
-        expand=True
-    )
-
-    # Gespeicherte Vokabeln in die Tabelle einfügen
-    for nummer, vokabel in enumerate(vokabeln, start=1):
-        tabelle.insert(
-            "",
-            tk.END,
-            values=(
-                nummer,
-                vokabel["frage"],
-                vokabel["antwort"],
-                vokabel["kategorie"],
-                vokabel["niveau"]
-            )
-        )
-
-# Fenster für die Vokabelverwaltung öffnen
-def vokabelverwaltung_oeffnen():
-    fenster = tk.Toplevel()
-    fenster.title("Vokabeln verwalten")
-    fenster.geometry("500x400")
-    fenster.configure(bg="#1e1e2e")
-
-    # Überschrift für die Vokabelverwaltung
-    titel = tk.Label(
-        fenster,
-        text="📖 Vokabelverwaltung",
-        font=("Arial", 20, "bold"),
-        bg="#1e1e2e",
-        fg="#ffffff"
-    )
-    titel.pack(pady=25)
-
-    # Buttons für die Vokabelverwaltung
-    buttons = [
-        "➕ Vokabel hinzufügen",
-        "📋 Vokabeln anzeigen",
-        "🗑️ Vokabel löschen"
-    ]
-
-    for text in buttons:
-
-        if text == "➕ Vokabel hinzufügen":
-            befehl = vokabel_hinzufuegen
-
-        elif text == "📋 Vokabeln anzeigen":
-            befehl = vokabeln_anzeigen
-
-        elif text == "🗑️ Vokabel löschen":
-            befehl = vokabel_loeschen
-
-        else:
-            befehl = funktion_kommt
-
-        button = tk.Button(
-            fenster,
-            text=text,
-            font=("Arial", 12),
-            width=25,
-            height=2,
-            bg="#45475a",
-            fg="#ffffff",
-            cursor="hand2",
-            command=befehl
-        )
-
-        button.pack(pady=10)
-
-# Grafische Benutzeroberfläche starten
-def starte_gui():
-
-    # Hauptfenster erstellen
-    fenster = tk.Tk()
-    fenster.title("VocaLearn 2.0")
-    fenster.geometry("600x450")
-    fenster.configure(bg="#1e1e2e")
-    fenster.resizable(False, False)
-
-    # Titel
-    titel = tk.Label(
-        fenster,
-        text="📚 VocaLearn 2.0",
-        font=("Arial", 26, "bold"),
-        bg="#1e1e2e",
-        fg="#ffffff"
-    )
-    titel.pack(pady=30)
-
-    # Begrüssung
-    begruessung = tk.Label(
-        fenster,
-        text="Willkommen bei VocaLearn!",
-        font=("Arial", 15),
-        bg="#1e1e2e",
-        fg="#ffffff"
-    )
-    begruessung.pack(pady=10)
-
-    # Buttons
-    buttons = [
-        "📖 Vokabeln verwalten",
-        "🎯 Lernen starten",
-        "📊 Lernstatistiken",
-        "❌ Beenden"
-    ]
-
-    for text in buttons:
-
-        if text == "❌ Beenden":
-            befehl = fenster.destroy
-
-        elif text == "📖 Vokabeln verwalten":
-            befehl = vokabelverwaltung_oeffnen
-
-        else:
-            befehl = funktion_kommt
-
-        button = tk.Label(
-            fenster,
-            text=text,
-            font=("Arial", 13),
-            width=25,
-            height=2,
-            bg="#45475a",
-            fg="#ffffff",
-            cursor="hand2"
-        )
-
-        # Beim Anklicken die zugehörige Funktion ausführen
-        button.bind("<Button-1>", lambda event, funktion=befehl: funktion())
-
-        button.pack(pady=8)
-
-    # Fenster anzeigen
-    fenster.mainloop()
+    def starten(self):
+        self.fenster.mainloop()
 
 
-# Automatischer Start beim Ausführen der Datei
 if __name__ == "__main__":
-    starte_gui()
+    app = VocaLearnGUI()
+    app.starten()
