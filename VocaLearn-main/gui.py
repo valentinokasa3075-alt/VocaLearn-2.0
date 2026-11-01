@@ -1,6 +1,10 @@
 import tkinter as tk
 from tkinter import ttk
+import csv
+import os
+import random
 from datenbank import lade_vokabeln, speichere_vokabeln
+from vokabel import Vokabel
 
 
 # Eine einzige Anwendung mit mehreren Ansichten statt mehreren Fenstern.
@@ -209,13 +213,212 @@ class VocaLearnGUI:
 
         self.button("🗑️ Ausgewählte Vokabel löschen", entfernen).pack(pady=3)
 
+    # --- NEU: Lernmodus direkt innerhalb des Hauptfensters ---
     def lernen_info(self):
         self.neue_seite("🎯 Lernen starten", self.hauptmenue)
-        self.meldung("Den Lernmodus verbinden wir im nächsten Schritt mit der GUI.")
 
+        # Dropdowns für die Einstellungen einer Lernrunde
+        def auswahlfeld(beschriftung, werte, standard):
+            tk.Label(
+                self.inhalt, text=beschriftung, font=("Arial", 12),
+                bg="#1e1e2e", fg="white"
+            ).pack(pady=(7, 3))
+            feld = ttk.Combobox(
+                self.inhalt, values=werte, state="readonly", width=28
+            )
+            feld.set(standard)
+            feld.pack()
+            return feld
+
+        sprache = auswahlfeld("Sprache:", ["Englisch", "Französisch", "Alle"], "Englisch")
+        niveau = auswahlfeld("Niveau:", ["B1", "B2", "Alle"], "B1")
+        anzahl = auswahlfeld("Anzahl Fragen:", ["5", "10", "Alle"], "5")
+        modus = auswahlfeld("Lernmodus:", ["Normal", "Multiple Choice"], "Multiple Choice")
+
+        self.button(
+            "▶ Lernen beginnen",
+            lambda: self.lernrunde_starten(
+                sprache.get(), niveau.get(), anzahl.get(), modus.get()
+            )
+        ).pack(pady=22)
+
+    def lernrunde_starten(self, sprache, niveau, anzahl, modus):
+        # Dieselben Vokabeln wie im ursprünglichen Hauptprogramm verwenden
+        alle_vokabeln = lade_vokabeln()
+        passend = [
+            v for v in alle_vokabeln
+            if (sprache == "Alle" or v["kategorie"] == sprache)
+            and (niveau == "Alle" or v["niveau"] == niveau)
+        ]
+        if not passend:
+            self.meldung("Für diese Auswahl sind keine Vokabeln vorhanden.", fehler=True)
+            return
+
+        wie_viele = len(passend) if anzahl == "Alle" else min(int(anzahl), len(passend))
+        self.lern_vokabeln = random.sample(passend, wie_viele)
+        self.lernmodus = modus
+        self.frage_nummer = 0
+        self.richtige = 0
+        self.falsche = 0
+        self.falsche_vokabeln = []
+        self.ist_wiederholung = False
+        self.frage_anzeigen()
+
+    def frage_anzeigen(self):
+        if self.frage_nummer >= len(self.lern_vokabeln):
+            self.ergebnis_anzeigen()
+            return
+
+        vokabel = self.lern_vokabeln[self.frage_nummer]
+        self.neue_seite(
+            f"🎯 Frage {self.frage_nummer + 1} von {len(self.lern_vokabeln)}",
+            self.lernen_info
+        )
+        tk.Label(
+            self.inhalt,
+            text=f"{vokabel['kategorie']} | {vokabel['niveau']}",
+            font=("Arial", 11), bg="#1e1e2e", fg="#bac2de"
+        ).pack(pady=(0, 10))
+        tk.Label(
+            self.inhalt, text=vokabel["frage"],
+            font=("Arial", 21, "bold"), bg="#1e1e2e", fg="white"
+        ).pack(pady=(0, 20))
+
+        if self.lernmodus == "Multiple Choice":
+            # Nur unterschiedliche Antworttexte als Ablenkung verwenden
+            moegliche_antworten = list({
+                eintrag["antwort"]
+                for eintrag in lade_vokabeln()
+                if eintrag["antwort"] != vokabel["antwort"]
+                and eintrag["kategorie"] == vokabel["kategorie"]
+            })
+            falsche = random.sample(moegliche_antworten, min(3, len(moegliche_antworten)))
+            optionen = falsche + [vokabel["antwort"]]
+            random.shuffle(optionen)
+            for option in optionen:
+                self.button(
+                    option, lambda auswahl=option: self.antwort_pruefen(auswahl), breite=35
+                ).pack(pady=4)
+        else:
+            eingabe = tk.Entry(self.inhalt, font=("Arial", 14), width=30)
+            eingabe.pack(pady=8)
+            eingabe.focus_set()
+            self.button(
+                "✓ Antwort prüfen", lambda: self.antwort_pruefen(eingabe.get())
+            ).pack(pady=12)
+            eingabe.bind("<Return>", lambda event: self.antwort_pruefen(eingabe.get()))
+
+    def antwort_pruefen(self, antwort):
+        vokabel = self.lern_vokabeln[self.frage_nummer]
+        # Bestehende Antwortprüfung aus vokabel.py wiederverwenden
+        objekt = Vokabel(
+            vokabel["frage"], vokabel["antwort"],
+            vokabel["kategorie"], vokabel["niveau"]
+        )
+        richtig = objekt.pruefe_antwort(antwort.strip())
+        if richtig:
+            self.richtige += 1
+        else:
+            self.falsche += 1
+            self.falsche_vokabeln.append(vokabel)
+
+        self.frage_nummer += 1
+        self.neue_seite("✅ Richtig!" if richtig else "❌ Leider falsch", self.lernen_info)
+        tk.Label(
+            self.inhalt,
+            text=("Gut gemacht!" if richtig else f"Richtige Antwort: {vokabel['antwort']}"),
+            font=("Arial", 17), bg="#1e1e2e", fg="white",
+            wraplength=650
+        ).pack(pady=30)
+        self.button("➡ Weiter", self.frage_anzeigen).pack(pady=8)
+
+    def ergebnis_anzeigen(self):
+        self.neue_seite("🏁 Lernergebnis", self.hauptmenue)
+        gesamt = self.richtige + self.falsche
+        quote = (self.richtige / gesamt * 100) if gesamt else 0
+        tk.Label(
+            self.inhalt,
+            text=f"Richtig: {self.richtige}  |  Falsch: {self.falsche}\nTrefferquote: {quote:.1f}%",
+            font=("Arial", 17), bg="#1e1e2e", fg="white",
+            justify="center"
+        ).pack(pady=25)
+
+        # Wie im Terminalprogramm: Ergebnis in derselben CSV speichern.
+        # Wiederholungsfragen zählen nicht zur ursprünglichen Statistik.
+        if not self.ist_wiederholung and gesamt:
+            statistik_pfad = os.path.join(
+                os.path.dirname(os.path.abspath(__file__)), "lernstatistik.csv"
+            )
+            neu = not os.path.exists(statistik_pfad) or os.path.getsize(statistik_pfad) == 0
+            with open(statistik_pfad, "a", newline="", encoding="utf-8") as datei:
+                schreiber = csv.writer(datei)
+                if neu:
+                    schreiber.writerow(["Richtig", "Falsch", "Trefferquote"])
+                schreiber.writerow([self.richtige, self.falsche, f"{quote:.1f}%"])
+
+        if self.falsche_vokabeln:
+            self.button("🔁 Falsche Vokabeln wiederholen", self.fehler_wiederholen).pack(pady=7)
+        self.button("🎯 Neue Lernrunde", self.lernen_info).pack(pady=7)
+        self.button("📊 Lernstatistiken", self.statistik_info).pack(pady=7)
+
+    def fehler_wiederholen(self):
+        # Gleiche Vokabeln nochmals lernen, ohne eine zweite Statistik zu speichern
+        self.lern_vokabeln = self.falsche_vokabeln.copy()
+        random.shuffle(self.lern_vokabeln)
+        self.frage_nummer = 0
+        self.richtige = 0
+        self.falsche = 0
+        self.falsche_vokabeln = []
+        self.ist_wiederholung = True
+        self.frage_anzeigen()
+
+    # --- NEU: CSV-Lernstatistik im selben Fenster anzeigen ---
     def statistik_info(self):
         self.neue_seite("📊 Lernstatistiken", self.hauptmenue)
-        self.meldung("Die Statistikansicht bauen wir nach dem Lernmodus ein.")
+        statistik_pfad = os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "lernstatistik.csv"
+        )
+        if not os.path.exists(statistik_pfad):
+            self.meldung("Du hast noch keine Lernrunde abgeschlossen.")
+            return
+
+        with open(statistik_pfad, "r", newline="", encoding="utf-8-sig") as datei:
+            daten = list(csv.DictReader(datei))
+
+        ergebnisse = []
+        for zeile in daten:
+            try:
+                ergebnisse.append((
+                    int(zeile["Richtig"]),
+                    int(zeile["Falsch"]),
+                    zeile["Trefferquote"]
+                ))
+            except (KeyError, ValueError, TypeError):
+                continue
+
+        if not ergebnisse:
+            self.meldung("Noch keine auswertbaren Lernergebnisse vorhanden.")
+            return
+
+        summe_richtig = sum(e[0] for e in ergebnisse)
+        summe_falsch = sum(e[1] for e in ergebnisse)
+        gesamt = summe_richtig + summe_falsch
+        quote = summe_richtig / gesamt * 100 if gesamt else 0
+        tk.Label(
+            self.inhalt,
+            text=(f"Lernrunden: {len(ergebnisse)}   |   Richtig: {summe_richtig}"
+                  f"   |   Falsch: {summe_falsch}\nGesamte Trefferquote: {quote:.1f}%"),
+            bg="#1e1e2e", fg="white", font=("Arial", 13)
+        ).pack(pady=(0, 15))
+
+        spalten = ("Runde", "Richtig", "Falsch", "Trefferquote")
+        tabelle = ttk.Treeview(self.inhalt, columns=spalten, show="headings", height=10)
+        for spalte in spalten:
+            tabelle.heading(spalte, text=spalte)
+            tabelle.column(spalte, width=130, anchor="center")
+        for nummer, (richtig, falsch, prozent) in enumerate(ergebnisse, start=1):
+            tabelle.insert("", tk.END, values=(nummer, richtig, falsch, prozent))
+        tabelle.pack(pady=5, fill="both", expand=True)
 
     def starten(self):
         self.fenster.mainloop()
