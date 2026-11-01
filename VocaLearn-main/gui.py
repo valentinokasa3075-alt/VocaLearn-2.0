@@ -1,6 +1,6 @@
 from email.mime import text
 import tkinter as tk
-from tkinter import messagebox
+from tkinter import messagebox, ttk
 from datenbank import lade_vokabeln, speichere_vokabeln
 
 
@@ -182,6 +182,258 @@ def vokabel_hinzufuegen():
     )
     speichern_button.pack(pady=20)
 
+# Fenster zum Anzeigen der Vokabeln
+def vokabeln_anzeigen():
+
+    # Neues Fenster erstellen
+    fenster = tk.Toplevel()
+    fenster.title("Vokabeln anzeigen")
+    fenster.geometry("600x500")
+    fenster.configure(bg="#1e1e2e")
+
+    # Überschrift
+    titel = tk.Label(
+        fenster,
+        text="📋 Gespeicherte Vokabeln",
+        font=("Arial", 20, "bold"),
+        fg="white",
+        bg="#1e1e2e"
+    )
+    titel.pack(pady=25)
+
+    # Gespeicherte Vokabeln aus der JSON-Datei laden
+    vokabeln = lade_vokabeln()
+
+    # Anzahl der gespeicherten Vokabeln anzeigen
+    anzahl_label = tk.Label(
+        fenster,
+        text=f"Gespeicherte Vokabeln: {len(vokabeln)}",
+        font=("Arial", 12),
+        fg="white",
+        bg="#1e1e2e"
+    )
+    anzahl_label.pack(pady=10)
+
+    # Tabelle für gespeicherte Vokabeln erstellen
+    tabelle = ttk.Treeview(
+        fenster,
+        columns=("Nr.", "Vokabel", "Übersetzung", "Kategorie", "Niveau"),
+        show="headings"
+    )
+
+    #Spaltenüberschriften festlegen
+    tabelle.heading("Nr.", text="Nr.")
+    tabelle.heading("Vokabel", text="Vokabel")
+    tabelle.heading("Übersetzung", text="Übersetzung")
+    tabelle.heading("Kategorie", text="Kategorie")
+    tabelle.heading("Niveau", text="Niveau")
+
+    # Spaltenbreiten 
+    tabelle.column("Nr.", width=40, anchor="center", stretch=False)
+    tabelle.column("Vokabel", width=140)
+    tabelle.column("Übersetzung", width=140)
+    tabelle.column("Kategorie", width=120)
+    tabelle.column("Niveau", width=80)
+
+    # Scrollbar für die Tabelle erstellen
+    scrollbar = ttk.Scrollbar(
+        fenster,
+        orient="vertical",
+        command=tabelle.yview
+    )
+
+    # Scrollbar mit der Tabelle verbinden
+    tabelle.configure(yscrollcommand=scrollbar.set)
+
+    # Tabelle und Scrollbar anzeigen
+    scrollbar.pack(side="right", fill="y", pady=10)
+
+    tabelle.pack(
+        side="left",
+        padx=(20, 0),
+        pady=10,
+        fill="both",
+        expand=True
+    )
+    
+
+    # Gespeicherte Vokabeln in die Tabelle einfügen
+    for nummer, vokabel in enumerate(vokabeln, start=1):
+        tabelle.insert(
+            "",
+            tk.END,
+            values=(
+                nummer,
+                vokabel["frage"],
+                vokabel["antwort"],
+                vokabel["kategorie"],
+                vokabel["niveau"]
+            )
+        )
+
+# Fenster zum Löschen von Vokabeln
+def vokabel_loeschen():
+
+    # Neues Fenster erstellen
+    fenster = tk.Toplevel()
+    fenster.title("Vokabel löschen")
+    fenster.geometry("600x500")
+    fenster.configure(bg="#1e1e2e")
+
+    # Überschrift
+    titel = tk.Label(
+        fenster,
+        text="🗑️ Vokabel löschen",
+        font=("Arial", 20, "bold"),
+        fg="white",
+        bg="#1e1e2e"
+    )
+    titel.pack(pady=25)
+
+    # Gespeicherte Vokabeln laden
+    vokabeln = lade_vokabeln()
+
+    # Anzahl der Vokabeln anzeigen
+    anzahl_label = tk.Label(
+        fenster,
+        text=f"Gespeicherte Vokabeln: {len(vokabeln)}",
+        font=("Arial", 12),
+        fg="white",
+        bg="#1e1e2e"
+    )
+    anzahl_label.pack(pady=10)
+
+        # Bereich für den Löschbutton
+    button_bereich = tk.Frame(
+        fenster,
+        bg="#1e1e2e"
+    )
+    button_bereich.pack(side="bottom", fill="x", pady=10)
+
+        # Sicherheitsabfrage vor dem Löschen
+    def ausgewaehlte_vokabel_loeschen():
+
+        # Prüfen, ob eine Vokabel ausgewählt wurde
+        auswahl = tabelle.selection()
+
+        if not auswahl:
+            messagebox.showwarning(
+                "Keine Auswahl",
+                "Bitte wähle zuerst eine Vokabel aus."
+            )
+            return
+
+        # Informationen der ausgewählten Vokabel auslesen
+        werte = tabelle.item(auswahl[0], "values")
+
+        nummer = int(werte[0])
+        vokabel = werte[1]
+        uebersetzung = werte[2]
+
+        # Sicherheitsabfrage anzeigen
+        bestaetigung = messagebox.askyesno(
+            "Vokabel löschen",
+            f"Möchtest du die Vokabel Nr. {nummer}\n"
+            f"{vokabel} → {uebersetzung}\n"
+            "wirklich löschen?"
+        )
+
+        if bestaetigung:
+
+            # Ausgewählte Vokabel aus der Liste entfernen
+            del vokabeln[nummer - 1]
+
+            # Aktualisierte Liste speichern
+            speichere_vokabeln(vokabeln)
+
+            # Ausgewählte Zeile aus der Tabelle entfernen
+            tabelle.delete(auswahl[0])
+
+            # Anzahl der Vokabeln aktualisieren
+            anzahl_label.config(
+                text=f"Gespeicherte Vokabeln: {len(vokabeln)}"
+            )
+
+            # Erfolgsmeldung anzeigen
+            messagebox.showinfo(
+                "Erfolgreich",
+                "Die Vokabel wurde gelöscht!"
+            )
+
+            # Fenster schliessen
+            fenster.destroy()
+
+    # Löschbutton erstellen
+    loeschen_button = tk.Button(
+        button_bereich,
+        text="🗑️ Ausgewählte Vokabel löschen",
+        font=("Arial", 12),
+        width=28,
+        height=2,
+        bg="#45475a",
+        fg="white",
+        cursor="hand2",
+        command=ausgewaehlte_vokabel_loeschen
+    )
+    loeschen_button.pack()
+
+    # Tabelle zum Auswählen einer Vokabel
+    tabelle = ttk.Treeview(
+        fenster,
+        columns=("Nr.", "Vokabel", "Übersetzung", "Kategorie", "Niveau"),
+        show="headings",
+        selectmode="browse"
+    )
+
+    # Spaltenüberschriften
+    tabelle.heading("Nr.", text="Nr.")
+    tabelle.heading("Vokabel", text="Vokabel")
+    tabelle.heading("Übersetzung", text="Übersetzung")
+    tabelle.heading("Kategorie", text="Kategorie")
+    tabelle.heading("Niveau", text="Niveau")
+
+    # Spaltenbreiten
+    tabelle.column("Nr.", width=40, anchor="center", stretch=False)
+    tabelle.column("Vokabel", width=140)
+    tabelle.column("Übersetzung", width=140)
+    tabelle.column("Kategorie", width=120)
+    tabelle.column("Niveau", width=80)
+
+    # Scrollbar für die Tabelle erstellen
+    scrollbar = ttk.Scrollbar(
+        fenster,
+        orient="vertical",
+        command=tabelle.yview
+    )
+
+    # Scrollbar mit der Tabelle verbinden
+    tabelle.configure(yscrollcommand=scrollbar.set)
+
+    # Tabelle und Scrollbar anzeigen
+    scrollbar.pack(side="right", fill="y", pady=10)
+
+    tabelle.pack(
+        side="left",
+        padx=(20, 0),
+        pady=10,
+        fill="both",
+        expand=True
+    )
+
+    # Gespeicherte Vokabeln in die Tabelle einfügen
+    for nummer, vokabel in enumerate(vokabeln, start=1):
+        tabelle.insert(
+            "",
+            tk.END,
+            values=(
+                nummer,
+                vokabel["frage"],
+                vokabel["antwort"],
+                vokabel["kategorie"],
+                vokabel["niveau"]
+            )
+        )
+
 # Fenster für die Vokabelverwaltung öffnen
 def vokabelverwaltung_oeffnen():
     fenster = tk.Toplevel()
@@ -210,6 +462,13 @@ def vokabelverwaltung_oeffnen():
 
         if text == "➕ Vokabel hinzufügen":
             befehl = vokabel_hinzufuegen
+
+        elif text == "📋 Vokabeln anzeigen":
+            befehl = vokabeln_anzeigen
+
+        elif text == "🗑️ Vokabel löschen":
+            befehl = vokabel_loeschen
+
         else:
             befehl = funktion_kommt
 
