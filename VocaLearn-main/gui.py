@@ -1,6 +1,7 @@
 from email.mime import text
 import tkinter as tk
 from tkinter import messagebox
+from datenbank import lade_vokabeln, speichere_vokabeln
 
 
 # Funktion für noch nicht entwickelte Funktionen
@@ -9,6 +10,177 @@ def funktion_kommt():
         "VocaLearn 2.0",
         "Diese Funktion wird als Nächstes entwickelt."
     )
+
+def vokabel_hinzufuegen():
+    # Neues Fenster erstellen
+    fenster = tk.Toplevel()
+    fenster.title("Vokabel hinzufügen")
+    fenster.geometry("450x550")
+    fenster.configure(bg="#1e1e2e")
+
+    # Überschrift
+    titel = tk.Label(
+        fenster,
+        text="➕ Neue Vokabel hinzufügen",
+        font=("Arial", 16, "bold"),
+        fg="white",
+        bg="#1e1e2e"
+    )
+    titel.pack(pady=20)
+
+    # Eingabefeld für die Vokabel
+    vokabel_label = tk.Label(
+        fenster,
+        text="Neue Vokabel:",
+        font=("Arial", 12),
+        fg="white",
+        bg="#1e1e2e"
+    )
+    vokabel_label.pack(pady=(10, 5))
+
+    vokabel_eingabe = tk.Entry(
+        fenster,
+        font=("Arial", 12),
+        width=30
+    )
+    vokabel_eingabe.pack(pady=5)
+
+    #Eingabefeld für die Übersetzung
+    uebersetzung_label = tk.Label(
+        fenster,
+        text="Übersetzung:",
+        font=("Arial", 12),
+        fg="white",
+        bg="#1e1e2e"
+    )
+    uebersetzung_label.pack(pady=(10, 5))
+
+    uebersetzung_eingabe = tk.Entry(
+    fenster,
+        font=("Arial", 12),
+        width=30
+    )
+    uebersetzung_eingabe.pack(pady=5)
+
+        # Kategorie auswählen
+    kategorie_label = tk.Label(
+        fenster,
+        text="Kategorie:",
+        font=("Arial", 12),
+        fg="white",
+        bg="#1e1e2e"
+    )
+    kategorie_label.pack(pady=(10, 5))
+
+    # Variable für die ausgewählte Kategorie
+    kategorie_auswahl = tk.StringVar(value="Englisch")
+
+    # Dropdown-Menü erstellen
+    kategorie_dropdown = tk.OptionMenu(
+        fenster,
+        kategorie_auswahl,
+        "Englisch",
+        "Französisch"
+    )
+    kategorie_dropdown.config(
+        font=("Arial", 12),
+        width=25,
+        bg="#45475a",
+        fg="white",
+        activebackground="#585b70",
+        activeforeground="white",
+        highlightthickness=0
+    )
+    kategorie_dropdown.pack(pady=5)
+
+        # Niveau auswählen
+    niveau_label = tk.Label(
+        fenster,
+        text="Niveau:",
+        font=("Arial", 12),
+        fg="white",
+        bg="#1e1e2e"
+    )
+    niveau_label.pack(pady=(10, 5))
+
+    # Variable für das ausgewählte Niveau
+    niveau_auswahl = tk.StringVar(value="B1")
+
+    # Dropdown-Menü erstellen
+    niveau_dropdown = tk.OptionMenu(
+        fenster,
+        niveau_auswahl,
+        "B1",
+        "B2"
+    )
+    niveau_dropdown.config(
+        font=("Arial", 12),
+        width=25,
+        bg="#45475a",
+        fg="white",
+        activebackground="#585b70",
+        activeforeground="white",
+        highlightthickness=0
+    )
+    niveau_dropdown.pack(pady=5)
+
+    # Neue Vokabel speichern
+    def neue_vokabel_speichern():
+
+        # Eingaben auslesen
+        vokabel = vokabel_eingabe.get().strip()
+        uebersetzung = uebersetzung_eingabe.get().strip()
+        kategorie = kategorie_auswahl.get()
+        niveau = niveau_auswahl.get()
+
+        # Prüfen, ob beide Felder ausgefüllt sind
+        if not vokabel or not uebersetzung:
+            messagebox.showwarning(
+                "Fehlende Eingabe",
+                "Bitte Vokabel und Übersetzung eingeben."
+            )
+            return
+
+        # Bestehende Vokabeln laden
+        vokabeln = lade_vokabeln()
+
+        # Neue Vokabel erstellen
+        neue_vokabel = {
+            "frage": vokabel,
+            "antwort": uebersetzung,
+            "kategorie": kategorie,
+            "niveau": niveau
+        }
+
+        # Zur Liste hinzufügen
+        vokabeln.append(neue_vokabel)
+
+        # In der JSON-Datei speichern
+        speichere_vokabeln(vokabeln)
+
+        # Erfolgsmeldung
+        messagebox.showinfo(
+            "Erfolgreich",
+            "Die Vokabel wurde gespeichert!"
+        )
+
+        # Eingabefelder leeren
+        vokabel_eingabe.delete(0, tk.END)
+        uebersetzung_eingabe.delete(0, tk.END)
+
+    # Button zum Speichern der Vokabel
+    speichern_button = tk.Button(
+        fenster,
+        text="💾 Vokabel speichern",
+        font=("Arial", 12),
+        width=25,
+        height=2,
+        bg="#45475a",
+        fg="white",
+        cursor="hand2",
+        command=neue_vokabel_speichern
+    )
+    speichern_button.pack(pady=20)
 
 # Fenster für die Vokabelverwaltung öffnen
 def vokabelverwaltung_oeffnen():
@@ -35,6 +207,12 @@ def vokabelverwaltung_oeffnen():
     ]
 
     for text in buttons:
+
+        if text == "➕ Vokabel hinzufügen":
+            befehl = vokabel_hinzufuegen
+        else:
+            befehl = funktion_kommt
+
         button = tk.Button(
             fenster,
             text=text,
@@ -44,7 +222,7 @@ def vokabelverwaltung_oeffnen():
             bg="#45475a",
             fg="#ffffff",
             cursor="hand2",
-            command=funktion_kommt
+            command=befehl
         )
 
         button.pack(pady=10)
