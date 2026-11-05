@@ -1,10 +1,43 @@
 import tkinter as tk
 from tkinter import ttk
 import csv
+import json
 import os
 import random
 from datenbank import lade_vokabeln, speichere_vokabeln
 from vokabel import Vokabel
+
+
+# Für die ersten 100 XP gibt es Level 2; danach alle 100 XP ein weiteres Level.
+XP_PRO_RICHTIGER_ANTWORT = 10
+XP_PRO_LEVEL = 100
+PROFIL_DATEI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "profil.json")
+
+
+def profil_laden():
+    """Lokales Profil laden; beim ersten Start mit Level 1 beginnen."""
+    standard = {"name": "Gast", "xp": 0, "lernrunden": 0, "richtige_antworten": 0}
+    try:
+        with open(PROFIL_DATEI, "r", encoding="utf-8") as datei:
+            daten = json.load(datei)
+        if not isinstance(daten, dict):
+            return standard
+        name = daten.get("name", standard["name"])
+        if isinstance(name, str) and name.strip():
+            standard["name"] = name.strip()[:20]
+        for schluessel in ("xp", "lernrunden", "richtige_antworten"):
+            wert = daten.get(schluessel)
+            if type(wert) is int and wert >= 0:
+                standard[schluessel] = wert
+    except (FileNotFoundError, ValueError, OSError, TypeError):
+        pass
+    return standard
+
+
+def profil_speichern(profil):
+    """Profil auf diesem Computer dauerhaft speichern."""
+    with open(PROFIL_DATEI, "w", encoding="utf-8") as datei:
+        json.dump(profil, datei, ensure_ascii=False, indent=4)
 
 
 # Eine einzige Anwendung mit mehreren Ansichten statt mehreren Fenstern.
@@ -12,9 +45,13 @@ class VocaLearnGUI:
     def __init__(self):
         self.fenster = tk.Tk()
         self.fenster.title("VocaLearn 2.0")
-        self.fenster.geometry("820x570")
-        self.fenster.minsize(700, 500)
+        self.fenster.geometry("820x620")
+        self.fenster.minsize(700, 570)
         self.fenster.configure(bg="#1e1e2e")
+
+        # Profil bleibt nach dem Schliessen und Neustarten erhalten.
+        self.profil = profil_laden()
+        self.xp_ausbezahlt = False
 
         # In diesem Bereich werden die Seiten ausgetauscht.
         self.inhalt = tk.Frame(self.fenster, bg="#1e1e2e")
@@ -54,17 +91,80 @@ class VocaLearnGUI:
             bg="#45475a", fg="white", activebackground="#585b70"
         )
 
+    def profil_level(self):
+        """Das Level wird automatisch aus den gesammelten XP berechnet."""
+        return 1 + self.profil["xp"] // XP_PRO_LEVEL
+
+    def profil_anzeigen(self):
+        # Profilseite verwendet dasselbe Fenster wie alle anderen Seiten.
+        self.neue_seite("👤 Mein Profil", self.hauptmenue)
+        tk.Label(
+            self.inhalt, text="👤", font=("Arial", 40),
+            bg="#1e1e2e", fg="white"
+        ).pack(pady=(0, 5))
+
+        tk.Label(
+            self.inhalt, text="Dein Benutzername:", font=("Arial", 12),
+            bg="#1e1e2e", fg="white"
+        ).pack(pady=(4, 3))
+        namensfeld = tk.Entry(self.inhalt, font=("Arial", 13), width=25, justify="center")
+        namensfeld.insert(0, self.profil["name"])
+        namensfeld.pack(pady=(0, 8))
+
+        def namen_speichern():
+            name = namensfeld.get().strip()
+            if not name:
+                self.meldung("Bitte einen Namen eingeben.", fehler=True)
+                return
+            if len(name) > 20:
+                self.meldung("Der Name darf höchstens 20 Zeichen lang sein.", fehler=True)
+                return
+            self.profil["name"] = name
+            profil_speichern(self.profil)
+            self.meldung("Profilname gespeichert!")
+
+        self.button("💾 Namen speichern", namen_speichern, breite=20).pack(pady=(0, 10))
+
+        level = self.profil_level()
+        fortschritt = self.profil["xp"] % XP_PRO_LEVEL
+        tk.Label(
+            self.inhalt, text=f"🏆 Level {level}  |  ⭐ {self.profil['xp']} XP insgesamt",
+            font=("Arial", 15, "bold"), bg="#1e1e2e", fg="white"
+        ).pack(pady=(8, 6))
+        balken = ttk.Progressbar(
+            self.inhalt, orient="horizontal", length=360, mode="determinate",
+            maximum=XP_PRO_LEVEL, value=fortschritt
+        )
+        balken.pack(pady=5)
+        tk.Label(
+            self.inhalt,
+            text=f"Noch {XP_PRO_LEVEL - fortschritt} XP bis Level {level + 1}",
+            font=("Arial", 11), bg="#1e1e2e", fg="#bac2de"
+        ).pack(pady=(3, 12))
+        tk.Label(
+            self.inhalt,
+            text=(f"🎯 Abgeschlossene Lernrunden: {self.profil['lernrunden']}"
+                  f"\n✅ Richtige Antworten: {self.profil['richtige_antworten']}"),
+            font=("Arial", 12), bg="#1e1e2e", fg="white", justify="center"
+        ).pack(pady=5)
+
     def hauptmenue(self):
         self.neue_seite("📚 VocaLearn 2.0")
         tk.Label(
-            self.inhalt, text="Willkommen bei VocaLearn!",
+            self.inhalt, text=f"Willkommen, {self.profil['name']}!",
             font=("Arial", 14), bg="#1e1e2e", fg="white"
-        ).pack(pady=(0, 20))
+        ).pack(pady=(0, 8))
+        tk.Label(
+            self.inhalt,
+            text=f"🏆 Level {self.profil_level()}  |  ⭐ {self.profil['xp']} XP",
+            font=("Arial", 12), bg="#1e1e2e", fg="#bac2de"
+        ).pack(pady=(0, 14))
 
-        self.button("📖 Vokabeln verwalten", self.vokabelverwaltung).pack(pady=8)
-        self.button("🎯 Lernen starten", self.lernen_info).pack(pady=8)
-        self.button("📊 Lernstatistiken", self.statistik_info).pack(pady=8)
-        self.button("❌ Beenden", self.fenster.destroy).pack(pady=8)
+        self.button("👤 Mein Profil", self.profil_anzeigen).pack(pady=6)
+        self.button("📖 Vokabeln verwalten", self.vokabelverwaltung).pack(pady=6)
+        self.button("🎯 Lernen starten", self.lernen_info).pack(pady=6)
+        self.button("📊 Lernstatistiken", self.statistik_info).pack(pady=6)
+        self.button("❌ Beenden", self.fenster.destroy).pack(pady=6)
 
     def vokabelverwaltung(self):
         self.neue_seite("📖 Vokabelverwaltung", self.hauptmenue)
@@ -262,6 +362,9 @@ class VocaLearnGUI:
         self.falsche = 0
         self.falsche_vokabeln = []
         self.ist_wiederholung = False
+        self.xp_ausbezahlt = False
+        self.letzte_xp = 0
+        self.level_aufstieg = False
         self.frage_anzeigen()
 
     def frage_anzeigen(self):
@@ -341,7 +444,32 @@ class VocaLearnGUI:
             text=f"Richtig: {self.richtige}  |  Falsch: {self.falsche}\nTrefferquote: {quote:.1f}%",
             font=("Arial", 17), bg="#1e1e2e", fg="white",
             justify="center"
-        ).pack(pady=25)
+        ).pack(pady=(14, 8))
+
+        # Pro richtig beantworteter Frage gibt es 10 XP.
+        # Bei Wiederholungsfragen gibt es keine zusätzlichen XP.
+        # Ein abgeschlossenes Ergebnis wird nur ein einziges Mal belohnt.
+        if not self.ist_wiederholung and not self.xp_ausbezahlt and gesamt:
+            vorheriges_level = self.profil_level()
+            self.letzte_xp = self.richtige * XP_PRO_RICHTIGER_ANTWORT
+            self.profil["xp"] += self.letzte_xp
+            self.profil["lernrunden"] += 1
+            self.profil["richtige_antworten"] += self.richtige
+            profil_speichern(self.profil)
+            self.xp_ausbezahlt = True
+            self.level_aufstieg = self.profil_level() > vorheriges_level
+
+        if self.ist_wiederholung:
+            xp_text = "Wiederholung: keine zusätzlichen XP"
+        else:
+            xp_text = f"⭐ +{self.letzte_xp} XP verdient!"
+            if self.level_aufstieg:
+                xp_text += f"\n🎉 Levelaufstieg! Jetzt Level {self.profil_level()}"
+
+        tk.Label(
+            self.inhalt, text=xp_text, font=("Arial", 14, "bold"),
+            bg="#1e1e2e", fg="#a6e3a1", justify="center"
+        ).pack(pady=(0, 10))
 
         # Wie im Terminalprogramm: Ergebnis in derselben CSV speichern.
         # Wiederholungsfragen zählen nicht zur ursprünglichen Statistik.
