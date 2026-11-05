@@ -46,8 +46,8 @@ class VocaLearnGUI:
     def __init__(self):
         self.fenster = tk.Tk()
         self.fenster.title("VocaLearn 2.0")
-        self.fenster.geometry("820x680")
-        self.fenster.minsize(700, 570)
+        self.fenster.geometry("820x700")
+        self.fenster.minsize(700, 620)
         self.fenster.configure(bg="#1e1e2e")
 
         # Profil bleibt nach dem Schliessen und Neustarten erhalten.
@@ -161,13 +161,12 @@ class VocaLearnGUI:
             font=("Arial", 12), bg="#1e1e2e", fg="#bac2de"
         ).pack(pady=(0, 14))
 
-        # Professor Voci im Hauptmenü anzeigen
+        # Professor Voci ist direkt im Hauptmenü sichtbar und blinzelt.
         professor_anzeigen(
             self.inhalt,
-            f"Hallo {self.profil['name']}! "
-            "Ich bin Professor Voci. "
-            "Bereit für dein nächstes Training?"
-        ).pack(pady=(0, 6))
+            f"Hallo {self.profil['name']}! Bereit für dein nächstes Training?",
+            "neutral"
+        ).pack(pady=(0, 4))
 
         self.button("👤 Mein Profil", self.profil_anzeigen).pack(pady=6)
         self.button("📖 Vokabeln verwalten", self.vokabelverwaltung).pack(pady=6)
@@ -396,6 +395,11 @@ class VocaLearnGUI:
             font=("Arial", 21, "bold"), bg="#1e1e2e", fg="white"
         ).pack(pady=(0, 20))
 
+        # Professor Voci begleitet auch die Fragen innerhalb desselben Fensters.
+        professor_anzeigen(
+            self.inhalt, "Du schaffst das! Wähle die richtige Antwort.", "neutral"
+        ).pack(pady=(0, 3))
+
         if self.lernmodus == "Multiple Choice":
             # Nur unterschiedliche Antworttexte als Ablenkung verwenden
             moegliche_antworten = list({
@@ -436,6 +440,12 @@ class VocaLearnGUI:
 
         self.frage_nummer += 1
         self.neue_seite("✅ Richtig!" if richtig else "❌ Leider falsch", self.lernen_info)
+        # Wichtig: Nach einem Seitenwechsel muss Voci NEU auf der Seite erscheinen.
+        professor_anzeigen(
+            self.inhalt,
+            "Super! Weiter so!" if richtig else "Kopf hoch! Das lernen wir noch.",
+            "gluecklich" if richtig else "nachdenklich"
+        ).pack(pady=(3, 4))
         tk.Label(
             self.inhalt,
             text=("Gut gemacht!" if richtig else f"Richtige Antwort: {vokabel['antwort']}"),
