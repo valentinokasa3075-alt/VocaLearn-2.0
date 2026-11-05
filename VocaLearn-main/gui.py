@@ -6,6 +6,7 @@ import os
 import random
 from datenbank import lade_vokabeln, speichere_vokabeln
 from vokabel import Vokabel
+from professor import professor_anzeigen
 
 
 # Für die ersten 100 XP gibt es Level 2; danach alle 100 XP ein weiteres Level.
@@ -45,7 +46,7 @@ class VocaLearnGUI:
     def __init__(self):
         self.fenster = tk.Tk()
         self.fenster.title("VocaLearn 2.0")
-        self.fenster.geometry("820x620")
+        self.fenster.geometry("820x680")
         self.fenster.minsize(700, 570)
         self.fenster.configure(bg="#1e1e2e")
 
@@ -159,6 +160,14 @@ class VocaLearnGUI:
             text=f"🏆 Level {self.profil_level()}  |  ⭐ {self.profil['xp']} XP",
             font=("Arial", 12), bg="#1e1e2e", fg="#bac2de"
         ).pack(pady=(0, 14))
+
+        # Professor Voci im Hauptmenü anzeigen
+        professor_anzeigen(
+            self.inhalt,
+            f"Hallo {self.profil['name']}! "
+            "Ich bin Professor Voci. "
+            "Bereit für dein nächstes Training?"
+        ).pack(pady=(0, 6))
 
         self.button("👤 Mein Profil", self.profil_anzeigen).pack(pady=6)
         self.button("📖 Vokabeln verwalten", self.vokabelverwaltung).pack(pady=6)
