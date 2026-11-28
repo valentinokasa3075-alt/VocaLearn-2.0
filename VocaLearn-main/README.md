@@ -13,6 +13,8 @@
 | Abschlusspräsentation | 15.01.2027, 15–20 Minuten mit Live-Demonstration |
 | Dokumentationsstand | 28.11.2026 |
 
+Teile der Projektplanung und methodischen Einordnung wurden im Rahmen der Projektdokumentation nachträglich festgehalten.
+
 ## Inhaltsverzeichnis
 
 1. [Projektbeschreibung und Projektziele](#1-projektbeschreibung-und-projektziele)
@@ -42,7 +44,7 @@ Die Anwendung ermöglicht das Verwalten und Üben von Vokabeln nach Sprache und 
 
 ## Bestätigte Ziele und Soll-Ist-Vergleich
 
-Valentino und Erduan bestätigten die Ziele am 28.11.2026. Die Statusangabe «Implementiert» bezieht sich auf den Quellcode, nicht auf eine formelle Abnahme.
+Die gemeinsam vereinbarten Projektziele sind nachfolgend dokumentiert. Die Statusangabe «Implementiert» bezieht sich auf den Quellcode, nicht auf eine formelle Abnahme.
 
 | ID | Ziel / Soll | Priorität | Ist |
 |---|---|---|---|
@@ -98,24 +100,24 @@ Die Zuständigkeiten wurden von beiden Projektmitgliedern bestätigt. Valentino 
 
 ### Projektszenario
 
-Nachträgliche methodische Einordnung: Für VocaLearn 2.0 wird das HERMES-Szenario «IT-Individualanwendung» verwendet. Dieses passt zur individuellen Weiterentwicklung einer bestehenden Python-Anwendung: Die bestehende Vokabel- und Datenlogik wird lokal mit Tkinter zu einer Desktop-GUI erweitert, wobei Konzeption, Entwicklung, Test und Dokumentation als zusammenhängendes Schulprojekt erfolgen.
+Für VocaLearn 2.0 wird das HERMES-Szenario «IT-Individualanwendung» verwendet. Dieses passt zur individuellen Weiterentwicklung einer bestehenden Python-Anwendung: Die bestehende Vokabel- und Datenlogik wird lokal mit Tkinter zu einer Desktop-GUI erweitert, wobei Konzeption, Entwicklung, Test und Dokumentation als zusammenhängendes Schulprojekt erfolgen.
 
 ### Vorgehensweise
 
-Nachträglich eingeordnete Vorgehensweise: Die Projektführung folgt einer hybriden Vorgehensweise. Die übergeordneten HERMES-Phasen strukturieren Initialisierung, Konzept, Realisierung, Einführung und Abschluss. Innerhalb dieses Rahmens erfolgt die Softwareentwicklung schrittweise und iterativ über prüfbare Arbeitspakete für GUI, Vokabelverwaltung, Lernfunktionen, Qualität und Dokumentation. Ein Scrum-Vorgehen wird nicht behauptet.
+Die Projektführung folgt einer hybriden Vorgehensweise. Die übergeordneten HERMES-Phasen strukturieren Initialisierung, Konzept, Realisierung, Einführung und Abschluss. Innerhalb dieses Rahmens erfolgt die Softwareentwicklung schrittweise und iterativ über prüfbare Arbeitspakete für GUI, Vokabelverwaltung, Lernfunktionen, Qualität und Dokumentation.
 
 ### Tailoring
 
-Nachträgliches Tailoring: HERMES wird für das Zweierteam und die begrenzte Projektkomplexität passend zugeschnitten. Mehrere Rollen werden zusammengelegt; die Projektleitung bleibt gemeinsam, während Valentino und Erduan klar getrennte technische Zuständigkeiten haben. Die Projektdokumentation wird in dieser README.md gebündelt, und unnötige administrative Einzeldokumente werden nicht geführt. Die relevanten HERMES-Phasen, Entscheidungspunkte und Lieferergebnisse bleiben erhalten.
+HERMES wird für das Zweierteam und die begrenzte Projektkomplexität angepasst. Mehrere Rollen werden zusammengelegt; die Projektleitung bleibt gemeinsam, während Valentino und Erduan klar getrennte technische Zuständigkeiten haben. Die Projektdokumentation wird in dieser README.md gebündelt, und unnötige administrative Einzeldokumente werden nicht geführt. Die relevanten HERMES-Phasen, Entscheidungspunkte und Lieferergebnisse bleiben erhalten.
 
 ## Meilensteine
 
-MS-03 bis MS-09 sind aus Git-Daten rekonstruiert; dafür werden keine rückwirkenden Solltermine behauptet. MS-11 bis MS-15 wurden am 28.11.2026 abgeschlossen; MS-12 blieb mit dokumentierten Einschränkungen abgeschlossen. Die fünf HERMES-Entscheidungspunkte haben keine nachweisbaren Termin- oder Freigabedokumente und werden daher nicht als rückwirkend freigegeben dargestellt. Übrige interne Termine sind Planungsvorschläge. Die Präsentation ist für den 15.01.2027 bestätigt.
+MS-03 bis MS-09 stammen aus Git-Daten, ohne rückwirkende Solltermine. MS-11 bis MS-15 wurden am 28.11.2026 abgeschlossen; MS-12 blieb mit dokumentierten Einschränkungen abgeschlossen. MS-01, MS-02, MS-10 und MS-16 wurden am 28.11.2026 intern bestätigt. MS-21 bleibt offen. Die übrigen Vorschlagstermine und die Präsentation am 15.01.2027 sind als geplant beziehungsweise bestätigt gekennzeichnet.
 
 | ID | Beschreibung | Solltermin | Ist-Termin | Verantwortlichkeit | Status |
 |---|---|---|---|---|---|
-| MS-01 | Projektfreigabe (Initialisierung) | – | – | Projektteam intern; Thomas Benz betreuend und bewertend | Nicht nachgewiesen |
-| MS-02 | Phasenfreigabe Konzept | – | – | Projektteam intern; Thomas Benz betreuend und bewertend | Nicht nachgewiesen |
+| MS-01 | Projektfreigabe (Initialisierung) | – | 28.11.2026 | Projektteam intern; Thomas Benz betreuend und bewertend | Intern bestätigt |
+| MS-02 | Phasenfreigabe Konzept | – | 28.11.2026 | Projektteam intern; Thomas Benz betreuend und bewertend | Intern freigegeben |
 | MS-03 | Projektbasis und Datenbestand vorhanden | – | 31.10.2026 | Beide | Erreicht |
 | MS-04 | Erste GUI-Datei erstellt | – | 31.10.2026 | Valentino | Erreicht |
 | MS-05 | GUI-Design verbessert | – | 31.10.2026 | Valentino | Erreicht |
@@ -123,13 +125,13 @@ MS-03 bis MS-09 sind aus Git-Daten rekonstruiert; dafür werden keine rückwirke
 | MS-07 | Ein-Fenster-GUI und Lernintegration | – | 01.11.2026 | Erduan | Erreicht |
 | MS-08 | Profil und XP-/Levelsystem integriert | – | 05.11.2026 | Erduan | Erreicht |
 | MS-09 | Professor Voci integriert und animiert | – | 05.11.2026 | Erduan | Erreicht |
-| MS-10 | Freigabe Realisierung | – | – | Projektteam intern; Thomas Benz betreuend und bewertend | Nicht nachgewiesen |
+| MS-10 | Freigabe Realisierung | – | 28.11.2026 | Projektteam intern; Thomas Benz betreuend und bewertend | Intern freigegeben |
 | MS-11 | Projektdokumentation vervollständigen | 13.12.2026 (Vorschlag) | 28.11.2026 | Beide | Abgeschlossen (vorgezogen) |
 | MS-12 | Testphase durchführen und Ergebnisse dokumentieren | 20.12.2026 (Vorschlag) | 28.11.2026 | Beide | Abgeschlossen mit dokumentierten Einschränkungen |
 | MS-13 | Technische Schwachstellen dokumentieren; keine Codekorrekturen im Umfang | 27.12.2026 (Vorschlag) | 28.11.2026 | Beide | Abgeschlossen (vorgezogen) |
 | MS-14 | Persönliche Lessons Learned vervollständigen | 03.01.2027 (Vorschlag) | 28.11.2026 | Beide | Abgeschlossen (vorgezogen) |
 | MS-15 | Abschliessende Qualitätskontrolle | 12.01.2027 (Vorschlag) | 28.11.2026 | Beide | Abgeschlossen (vorgezogen) |
-| MS-16 | Freigabe Einführung | – | – | Projektteam intern; Thomas Benz betreuend und bewertend | Offen |
+| MS-16 | Freigabe Einführung | – | 28.11.2026 | Projektteam intern; Thomas Benz betreuend und bewertend | Intern freigegeben |
 | MS-17 | Abschlusspräsentation erstellen | 07.01.2027 (Vorschlag) | – | Beide | Offen |
 | MS-18 | Live-Demonstration testen | 10.01.2027 (Vorschlag) | – | Beide | Offen |
 | MS-19 | Schriftliche Projektabgabe | 14.01.2027 | – | Beide | Offen |
@@ -138,15 +140,15 @@ MS-03 bis MS-09 sind aus Git-Daten rekonstruiert; dafür werden keine rückwirke
 
 ## HERMES-Freigaben
 
-Interne Entscheidungen dienen der Abstimmung im Zweierteam. Thomas Benz betreut und bewertet das Projekt; eine formelle Auftraggeberrolle ist durch die Projektdokumentation nicht nachgewiesen. Keine der unten aufgeführten formellen Freigaben ist rückwirkend bestätigt oder datiert.
+Die HERMES-Freigaben unterscheiden interne Teamentscheidungen von der abschliessenden formellen Abnahme. Thomas Benz betreut und bewertet das Projekt. Eine formelle Auftraggeberrolle ist nicht nachgewiesen.
 
 | Entscheidungspunkt | Voraussetzung für die Freigabe | Entscheidungsverantwortlichkeit | Freigabestatus |
 |---|---|---|---|
-| MS-01 Projektfreigabe (Initialisierung) | Auftrag, Zielrahmen, Zweierorganisation, Variantenwahl, Umfang und Grundrisiken sind nachvollziehbar festgehalten. | Intern: Valentino und Erduan entscheiden über die Projektbereitschaft. Bewertung: Thomas Benz betreut und bewertet das Projekt. | Intern keine separate Freigabe dokumentiert; eine formelle Auftraggeberfreigabe ist nicht nachgewiesen. Die Weiterentwicklung gilt laut Projektdokument als bewilligt. |
-| MS-02 Phasenfreigabe Konzept | Anforderungen, Architektur, Datenhaltung und Testfälle für den vereinbarten Tkinter-/Python-Umfang sind dokumentiert. | Intern: gemeinsamer Beschluss des Projektteams. Bewertung: Thomas Benz. | Intern keine separate Freigabe dokumentiert; eine formelle Freigabe ist nicht nachgewiesen. |
-| MS-10 Freigabe Realisierung | Die technische Umsetzung ist abgeschlossen, geprüft und für die Einführung vorbereitet. | Intern: Valentino und Erduan geben die Einführungsvorbereitung gemeinsam frei. Bewertung: Thomas Benz. | Intern keine separate Freigabe dokumentiert; eine formelle Freigabe ist nicht nachgewiesen. Die Implementierung ist gemäss Quellcode abgeschlossen. |
-| MS-16 Freigabe Einführung | Übergabeunterlagen, Bedienung, Tests und bekannte Einschränkungen sind geprüft; offene Punkte sind dokumentiert. | Intern: gemeinsamer Beschluss des Projektteams. Bewertung: Thomas Benz. | Intern keine separate Freigabe dokumentiert; eine formelle Freigabe ist nicht nachgewiesen. |
-| MS-21 Projektabschluss | Schriftliche Abgabe, Abschlusspräsentation, Projektübergabe, dokumentierte Zielerreichung und formelle Abnahme müssen abgeschlossen sein. | Intern: Valentino und Erduan bestätigen die Vollständigkeit. Bewertung: Thomas Benz. | Offen, bis zum tatsächlichen Projektabschluss. |
+| MS-01 Projektfreigabe (Initialisierung) | Projektauftrag, Projektziele und Projektumfang sind festgehalten. | Intern: Valentino und Erduan bestätigen gemeinsam. | Am 28.11.2026 intern bestätigt; keine formelle Freigabe durch den Dozenten. |
+| MS-02 Phasenfreigabe Konzept | Funktionale und nichtfunktionale Anforderungen, Softwarearchitektur, Datenhaltung und ISDS-Konzept sind dokumentiert und geprüft. | Intern: Valentino und Erduan geben gemeinsam frei. | Am 28.11.2026 intern freigegeben; keine formelle Freigabe durch den Dozenten. |
+| MS-10 Freigabe Realisierung | Technische Umsetzung ist abgeschlossen; dokumentierte Testergebnisse und bekannte technische Einschränkungen sind berücksichtigt. | Intern: Valentino und Erduan geben gemeinsam frei. | Am 28.11.2026 intern freigegeben; keine formelle Freigabe durch den Dozenten. |
+| MS-16 Freigabe Einführung | Anwendung, Benutzeranleitung und Projektdokumentation sind für die Einführung bereit. | Intern: Valentino und Erduan geben gemeinsam frei. | Am 28.11.2026 intern freigegeben; abschliessende formelle Abnahme steht aus. |
+| MS-21 Projektabschluss | Schriftliche Abgabe, Abschlusspräsentation, Projektübergabe, dokumentierte Zielerreichung und formelle Abnahme müssen abgeschlossen sein. | Intern: Valentino und Erduan bestätigen die Vollständigkeit. Bewertung: Thomas Benz. | Offen bis zum tatsächlichen Projektabschluss. |
 
 # 3. HERMES 2022 – Initialisierung
 
@@ -162,7 +164,7 @@ VocaLearn 1.0 ist die Python-basierte Terminalanwendung. Wir entwickeln sie im b
 
 ## Variantenanalyse und Entscheid
 
-Die Variantenanalyse und die folgende Nutzwertanalyse sind nachträglich dokumentiert; eine ursprüngliche Variantenbewertung liegt nicht vor. Die Nutzwerte wurden von Valentino und Erduan bestätigt.
+Die folgende Varianten- und Nutzwertanalyse dokumentiert die Lösungsbewertung des Projektteams.
 
 | Variante | Qualitative Einordnung |
 |---|---|
@@ -290,7 +292,7 @@ flowchart LR
 
 ## ISDS-Konzept – Informationssicherheit und Datenschutz
 
-Die Schutzbedarfsanalyse ist eine nachträgliche projektbezogene Einschätzung. Die Daten bestehen hauptsächlich aus Vokabeln, Lernstatistiken und einem Profilnamen mit XP- und Lernwerten. Für den schulischen Vokabeltrainer werden deshalb die Schutzziele insgesamt mit «normal» bewertet; die Folgen eines Verlusts oder einer unbefugten Sichtbarkeit bleiben begrenzt.
+Die Schutzbedarfsanalyse dient der projektbezogenen Einordnung der vorhandenen Daten. Die Daten umfassen Vokabeln, Lernstatistiken und einen Profilnamen mit XP- und Lernwerten. Für den schulischen Vokabeltrainer werden die Schutzziele insgesamt mit «normal» bewertet; die Folgen eines Verlusts oder einer unbefugten Sichtbarkeit bleiben begrenzt.
 
 | Schutzziel | Schutzbedarf | Begründung | Umgesetzte Massnahmen |
 |---|---|---|---|
@@ -411,7 +413,7 @@ Die GUI wird über `VocaLearnGUI` in `gui.py` gestartet. Die Klasse verwaltet Ha
 |---|---|
 | Navigation | Ein Hauptfenster mit Ansichten für Profil, Vokabeln, Lernen und Statistik |
 | Vokabelverwaltung | Hinzufügen, Anzeigen, Löschen; feste Sprach-/Niveauauswahl, Leerfeld- und Duplikatprüfung, nummerierte Tabelle und Löschbestätigung |
-| Lernen | Englisch/Französisch, B1/B2, 5/10/alle Fragen; Freitext oder Multiple Choice; zufällige Auswahl, Fallunterscheidung ignorierende Antwortprüfung und Feedback |
+| Lernen | Englisch/Französisch, B1/B2, 5/10/alle Fragen; Freitext oder Multiple Choice; zufällige Auswahl, Antwortprüfung unabhängig von Gross- und Kleinschreibung und Feedback |
 | Wiederholung | Falsch beantwortete Vokabeln erneut abfragen; keine zusätzlichen XP oder Statistikzeile |
 | Statistik | CSV-Eintrag pro ursprünglicher Lernrunde; GUI zeigt Einzelwerte und Summen, jedoch keine Zeit-/Sprach-/Niveaudaten |
 | Profil | Name bis 20 Zeichen; XP, Lernrunden und richtige Antworten in `profil.json`; 10 XP pro richtiger Antwort, 100 XP pro Level |
@@ -467,41 +469,41 @@ Die vorhandene Benutzeranleitung bildet die Grundlage für die selbstständige N
 
 ## Testkonzept und Testprotokoll
 
-Die gemeinsame Qualitätssicherungsverantwortung liegt bei Valentino und Erduan. Automatisierte Prüfungen wurden mit GitHub Copilot ausgeführt; ihre Ergebnisse ersetzen keine persönliche manuelle Bestätigung. Statische Quellcodeprüfungen werden von Funktions- und Integrationsprüfungen unterschieden. Dokumentierte manuelle Tests erfolgten auf Windows beziehungsweise macOS durch die dort jeweils ausgewiesene Person oder beide Projektmitglieder.
+Valentino und Erduan tragen gemeinsam die Verantwortung für die Qualitätssicherung. GitHub Copilot wurde als technisches Hilfsmittel zur automatisierten Testdurchführung eingesetzt. Die automatisierten Ergebnisse ersetzen keine dokumentierten manuellen Prüfungen.
 
-Geprüft wurden Funktions-, Integrations-, System-, Negativ- und Grenzfälle sowie die manuelle Benutzerbeurteilung. Dazu gehören leere Eingaben, Duplikate, fehlende/ungültige Daten, kleine Vokabelbestände, zu wenige Multiple-Choice-Antworten und XP-Grenzen. Frühere Modul- oder Unit-Testläufe sind nicht nachgewiesen. Die dokumentierte Testphase fand am 28.11.2026 statt. Schreib-/Löschtests verwendeten ausschliesslich temporäre Daten; Produktivdateien blieben unberührt.
+Die dokumentierte Testphase fand am 28.11.2026 statt. Geprüft wurden Funktions-, Integrations-, System-, Negativ- und Grenzfälle; Schreib-/Löschtests verwendeten ausschliesslich temporäre Daten. Frühere Modul- oder Unit-Testläufe sind nicht nachgewiesen.
 
 Das Testprotokoll ist erstellt. Am 28.11.2026 wurden 27 Testfälle dokumentiert: **21 vollständige Prüfungen bestanden, 1 manuelle Prüfung bestanden, 2 statische Prüfungen bestanden, 2 Teilprüfungen bestanden und 1 nicht bestanden**. Der nicht bestandene JSON-Test schränkt die Testabdeckung ein; er ist als technische Einschränkung dokumentiert und keine offene Dokumentationsarbeit.
 
 | Test-ID | Anforderung | Test / erwartetes Ergebnis | Tatsächliches Ergebnis | Datum / Umgebung / Durchführung | Status |
 |---|---|---|---|---|---|
-| TF-01 | FA-01 | GUI und Hauptmenüansichten öffnen | Hauptmenü, Verwaltung, Lernen, Statistik und Profil in isolierter Tkinter-GUI aufrufbar | 28.11.2026; Windows 10, Python 3.13.14, Tk 8.6.15; Automatisiert mit GitHub Copilot | Vollständige Prüfung bestanden |
-| TF-02 | FA-02 | Gültige Vokabel hinzufügen, speichern und in der GUI-Tabelle anzeigen | Mit isolierten Daten hinzugefügt: «Isoliertes Wort/isolated word/Englisch/B1» wurde gespeichert und in Zeile 1 der grafischen Tabelle angezeigt. | 28.11.2026; Windows 10, Python 3.13.14, Tk 8.6.15; Automatisiert mit GitHub Copilot | Vollständige Prüfung bestanden |
-| TF-03 | FA-03 | Leere Frage/Antwort abweisen | Kein Eintrag; Meldung «Bitte beide Eingabefelder ausfüllen» | 28.11.2026; gleiche Umgebung; Automatisiert mit GitHub Copilot | Vollständige Prüfung bestanden |
-| TF-04 | FA-04 | Duplikat erfassen | «Hund/dog/Englisch/B1» wurde abgewiesen; Bestand unverändert | 28.11.2026; gleiche Umgebung; Automatisiert mit GitHub Copilot | Vollständige Prüfung bestanden |
-| TF-05 | FA-05 | Nummerierte Tabelle auf Kategorie/Sprache und Niveau prüfen | 7 Zeilen, Spalten Nr., Vokabel, Übersetzung, Kategorie, Niveau | 28.11.2026; gleiche Umgebung; Automatisiert mit GitHub Copilot | Vollständige Prüfung bestanden |
-| TF-06 | FA-06 | Löschen abbrechen und bestätigen | Abbruch erhielt 7 Einträge; bestätigtes Löschen reduzierte auf 6 | 28.11.2026; gleiche Umgebung; Automatisiert mit GitHub Copilot | Vollständige Prüfung bestanden |
-| TF-07 | FA-07 | Sprache-/Niveaufilter | Runde Englisch/B1 enthielt 5 ausschliesslich passende Vokabeln | 28.11.2026; gleiche Umgebung; Automatisiert mit GitHub Copilot | Vollständige Prüfung bestanden |
-| TF-08 | FA-08 | 5 Fragen bei kleinerem Bestand wählen | 1 passende französische Vokabel ergab eine Frage | 28.11.2026; gleiche Umgebung; Automatisiert mit GitHub Copilot | Vollständige Prüfung bestanden |
-| TF-09 | FA-09 | Normal- und Multiple-Choice-Modus starten | Normalmodus zeigte Texteingabe; Multiple Choice vier Optionen (eine richtige, drei unterschiedliche falsche). CLI-Grenzfall bleibt bekannt. | 28.11.2026; Windows 10, Python 3.13.14, Tk 8.6.15; Automatisiert mit GitHub Copilot | Vollständige Prüfung bestanden |
-| TF-10 | FA-10 | Richtige/falsche Antwort prüfen | `Vokabel.pruefe_antwort()` akzeptierte `dog`/`DOG`; richtige und falsche GUI-Antwort lösten passendes Feedback aus. | 28.11.2026; Windows 10, Python 3.13.14, Tk 8.6.15; Automatisiert mit GitHub Copilot | Vollständige Prüfung bestanden |
-| TF-11 | FA-11 | Falsche Antwort wiederholen | Testvokabel in Wiederholung übernommen, Modus aktiv, Frageindex 0 | 28.11.2026; gleiche Umgebung; Automatisiert mit GitHub Copilot | Vollständige Prüfung bestanden |
-| TF-12 | FA-12 | Ergebniswerte prüfen | GUI zeigte 9 richtig, 1 falsch, 90.0 % | 28.11.2026; gleiche Umgebung; Automatisiert mit GitHub Copilot | Vollständige Prüfung bestanden |
-| TF-13 | FA-13 | CSV-Eintrag anfügen | Isolierte CSV mit Kopfzeile und genau einer Datenzeile erstellt | 28.11.2026; gleiche Umgebung; Automatisiert mit GitHub Copilot | Vollständige Prüfung bestanden |
-| TF-14 | FA-14 | GUI-Statistikansicht prüfen | Zwei isolierte Runden angezeigt; Summen: 7 richtig, 1 falsch, 87.5 %; beide Tabellenzeilen sichtbar. | 28.11.2026; Windows 10, Python 3.13.14, Tk 8.6.15; Automatisiert mit GitHub Copilot | Vollständige Prüfung bestanden |
-| TF-15 | FA-15 | Profilwerte speichern und erneut laden | Isoliertes Profil in neuer GUI-Instanz vollständig geladen: Name, 150 XP, 7 Lernrunden, 42 richtige Antworten. | 28.11.2026; Windows 10, Python 3.13.14, Tk 8.6.15; Automatisiert mit GitHub Copilot | Vollständige Prüfung bestanden |
-| TF-16 | FA-16 | XP-/Levelgrenzen prüfen | 100, 150, 200 XP ergaben Level 2, 2, 3 | 28.11.2026; gleiche Umgebung; Automatisiert mit GitHub Copilot | Vollständige Prüfung bestanden |
-| TF-17 | FA-17 | Professor Voci in allen Stimmungen | Neutrale, fröhliche und nachdenkliche Darstellung durch korrekte/falsche Antwort ausgelöst und im Canvas geprüft; gleiches Hauptfenster beibehalten. | 28.11.2026; Windows 10, Python 3.13.14, Tk 8.6.15; Automatisiert mit GitHub Copilot | Vollständige Prüfung bestanden |
-| TI-01 | FA-18 | GUI und CLI auf derselben Vokabeldatei | Gemeinsame Datenbankfunktionen lasen dieselbe isolierte JSON-Datei; ein vollständiger GUI-CLI-End-to-End-Test ist nicht dokumentiert. | 28.11.2026; Windows 10, Python 3.13.14, Tk 8.6.15; Automatisiert mit GitHub Copilot | Teilprüfung bestanden |
-| TI-02 | FA-20, NF-02 | JSON speichern, Anwendung vollständig neu starten und Daten erneut laden | Nach vollständigem GUI-Neustart in isolierter Kopie war «Isoliertes Wort/isolated word/Englisch/B1» weiterhin in der Vokabelliste vorhanden. | 28.11.2026; Windows 10, Python 3.13.14, Tk 8.6.15; Automatisiert mit GitHub Copilot | Vollständige Prüfung bestanden |
-| TS-01 | NF-01 | Start auf Windows und macOS | GUI unter Windows gestartet; zusätzlich am 28.11.2026 manuell von Valentino auf einem MacBook getestet und funktionierte einwandfrei. | 28.11.2026; Windows 10, Python 3.13.14, Tk 8.6.15; Windows automatisch mit GitHub Copilot, macOS manuell durch Valentino | Vollständige Prüfung bestanden |
-| TS-02 | NF-06 | Netzwerkabhängigkeit prüfen | Statische Quellprüfung fand keine Netzwerkbibliothek oder HTTP-Aufrufe in den relevanten Modulen | 28.11.2026; Quellprüfung; Automatisiert mit GitHub Copilot | Statische Prüfung bestanden |
-| TS-03 | FA-19, NF-09 | Klassen und Modulgrenzen prüfen | Quellprüfung und Importprüfung bestätigten `Vokabel`, `VocaLearnGUI`, Datenbank- und Professor-Funktionen; keine vollständige Laufzeittestreihe für alle Modulgrenzen dokumentiert. | 28.11.2026; Windows 10, Python 3.13.14, Tk 8.6.15; Automatisiert mit GitHub Copilot | Statische Prüfung mit Importprüfung bestanden |
-| TU-01 | NF-03 | Benutzerfreundlichkeit, Übersichtlichkeit, Navigation und Bedienung im Hauptfenster beurteilen | Valentino und Erduan prüften die vier Kriterien manuell und beurteilten sie positiv. | 28.11.2026; Hauptfenster; manuell durch Valentino und Erduan | Manuelle Prüfung bestanden |
-| TU-02 | NF-04 | Rückmeldung bei ungültiger Eingabe | Leere Eingabe zeigte verständliche Meldung | 28.11.2026; Windows 10, Python 3.13.14, Tk 8.6.15; Automatisiert mit GitHub Copilot | Vollständige Prüfung bestanden |
-| TP-01 | NF-05 | Start aus anderem Arbeitsverzeichnis | Datenbankpfad wurde absolut und relativ zum Modulverzeichnis geprüft; ein vollständiger GUI-/CLI-Start aus einem fremden Arbeitsverzeichnis ist nicht dokumentiert. | 28.11.2026; Quellprüfung; Automatisiert mit GitHub Copilot | Statische Teilprüfung bestanden |
-| TN-01 | NF-07 | Schreib-/Löschtests isolieren | Temporäres Verzeichnis verwendet; Produktivdateien ausserhalb | 28.11.2026; Windows 10, Python 3.13.14, Tk 8.6.15; Automatisiert mit GitHub Copilot | Vollständige Prüfung bestanden |
-| TG-01 | NF-08 | Ungültige Profil- und Vokabel-JSON | Profil lieferte Standardwerte; Vokabel-JSON löste unbehandelten `json.JSONDecodeError` aus. Als akzeptierte technische Einschränkung dokumentiert. | 28.11.2026; Windows 10, Python 3.13.14, Tk 8.6.15; Automatisiert mit GitHub Copilot | Nicht bestanden |
+| TF-01 | FA-01 | GUI und Hauptmenüansichten öffnen | Hauptmenü, Verwaltung, Lernen, Statistik und Profil in isolierter Tkinter-GUI aufrufbar | 28.11.2026; Windows 10, Python 3.13.14, Tk 8.6.15; Automatisierte Prüfung | Vollständige Prüfung bestanden |
+| TF-02 | FA-02 | Gültige Vokabel hinzufügen, speichern und in der GUI-Tabelle anzeigen | Mit isolierten Daten hinzugefügt: «Isoliertes Wort/isolated word/Englisch/B1» wurde gespeichert und in Zeile 1 der grafischen Tabelle angezeigt. | 28.11.2026; Windows 10, Python 3.13.14, Tk 8.6.15; Automatisierte Prüfung | Vollständige Prüfung bestanden |
+| TF-03 | FA-03 | Leere Frage/Antwort abweisen | Kein Eintrag; Meldung «Bitte beide Eingabefelder ausfüllen» | 28.11.2026; gleiche Umgebung; Automatisierte Prüfung | Vollständige Prüfung bestanden |
+| TF-04 | FA-04 | Duplikat erfassen | «Hund/dog/Englisch/B1» wurde abgewiesen; Bestand unverändert | 28.11.2026; gleiche Umgebung; Automatisierte Prüfung | Vollständige Prüfung bestanden |
+| TF-05 | FA-05 | Nummerierte Tabelle auf Kategorie/Sprache und Niveau prüfen | 7 Zeilen, Spalten Nr., Vokabel, Übersetzung, Kategorie, Niveau | 28.11.2026; gleiche Umgebung; Automatisierte Prüfung | Vollständige Prüfung bestanden |
+| TF-06 | FA-06 | Löschen abbrechen und bestätigen | Abbruch erhielt 7 Einträge; bestätigtes Löschen reduzierte auf 6 | 28.11.2026; gleiche Umgebung; Automatisierte Prüfung | Vollständige Prüfung bestanden |
+| TF-07 | FA-07 | Sprache-/Niveaufilter | Runde Englisch/B1 enthielt 5 ausschliesslich passende Vokabeln | 28.11.2026; gleiche Umgebung; Automatisierte Prüfung | Vollständige Prüfung bestanden |
+| TF-08 | FA-08 | 5 Fragen bei kleinerem Bestand wählen | 1 passende französische Vokabel ergab eine Frage | 28.11.2026; gleiche Umgebung; Automatisierte Prüfung | Vollständige Prüfung bestanden |
+| TF-09 | FA-09 | Normal- und Multiple-Choice-Modus starten | Normalmodus zeigte Texteingabe; Multiple Choice vier Optionen (eine richtige, drei unterschiedliche falsche). CLI-Grenzfall bleibt bekannt. | 28.11.2026; Windows 10, Python 3.13.14, Tk 8.6.15; Automatisierte Prüfung | Vollständige Prüfung bestanden |
+| TF-10 | FA-10 | Richtige/falsche Antwort prüfen | `Vokabel.pruefe_antwort()` akzeptierte `dog`/`DOG`; richtige und falsche GUI-Antwort lösten passendes Feedback aus. | 28.11.2026; Windows 10, Python 3.13.14, Tk 8.6.15; Automatisierte Prüfung | Vollständige Prüfung bestanden |
+| TF-11 | FA-11 | Falsche Antwort wiederholen | Testvokabel in Wiederholung übernommen, Modus aktiv, Frageindex 0 | 28.11.2026; gleiche Umgebung; Automatisierte Prüfung | Vollständige Prüfung bestanden |
+| TF-12 | FA-12 | Ergebniswerte prüfen | GUI zeigte 9 richtig, 1 falsch, 90.0 % | 28.11.2026; gleiche Umgebung; Automatisierte Prüfung | Vollständige Prüfung bestanden |
+| TF-13 | FA-13 | CSV-Eintrag anfügen | Isolierte CSV mit Kopfzeile und genau einer Datenzeile erstellt | 28.11.2026; gleiche Umgebung; Automatisierte Prüfung | Vollständige Prüfung bestanden |
+| TF-14 | FA-14 | GUI-Statistikansicht prüfen | Zwei isolierte Runden angezeigt; Summen: 7 richtig, 1 falsch, 87.5 %; beide Tabellenzeilen sichtbar. | 28.11.2026; Windows 10, Python 3.13.14, Tk 8.6.15; Automatisierte Prüfung | Vollständige Prüfung bestanden |
+| TF-15 | FA-15 | Profilwerte speichern und erneut laden | Isoliertes Profil in neuer GUI-Instanz vollständig geladen: Name, 150 XP, 7 Lernrunden, 42 richtige Antworten. | 28.11.2026; Windows 10, Python 3.13.14, Tk 8.6.15; Automatisierte Prüfung | Vollständige Prüfung bestanden |
+| TF-16 | FA-16 | XP-/Levelgrenzen prüfen | 100, 150, 200 XP ergaben Level 2, 2, 3 | 28.11.2026; gleiche Umgebung; Automatisierte Prüfung | Vollständige Prüfung bestanden |
+| TF-17 | FA-17 | Professor Voci in allen Stimmungen | Neutrale, fröhliche und nachdenkliche Darstellung durch korrekte/falsche Antwort ausgelöst und im Canvas geprüft; gleiches Hauptfenster beibehalten. | 28.11.2026; Windows 10, Python 3.13.14, Tk 8.6.15; Automatisierte Prüfung | Vollständige Prüfung bestanden |
+| TI-01 | FA-18 | GUI und CLI auf derselben Vokabeldatei | Gemeinsame Datenbankfunktionen lasen dieselbe isolierte JSON-Datei; ein vollständiger GUI-CLI-End-to-End-Test ist nicht dokumentiert. | 28.11.2026; Windows 10, Python 3.13.14, Tk 8.6.15; Automatisierte Prüfung | Teilprüfung bestanden |
+| TI-02 | FA-20, NF-02 | JSON speichern, Anwendung vollständig neu starten und Daten erneut laden | Nach vollständigem GUI-Neustart in isolierter Kopie war «Isoliertes Wort/isolated word/Englisch/B1» weiterhin in der Vokabelliste vorhanden. | 28.11.2026; Windows 10, Python 3.13.14, Tk 8.6.15; Automatisierte Prüfung | Vollständige Prüfung bestanden |
+| TS-01 | NF-01 | Start auf Windows und macOS | GUI unter Windows gestartet; zusätzlich am 28.11.2026 manuell von Valentino auf einem MacBook getestet und funktionierte einwandfrei. | 28.11.2026; Windows 10, Python 3.13.14, Tk 8.6.15; Windows: Automatisierte Prüfung; macOS: manuelle Prüfung durch Valentino | Vollständige Prüfung bestanden |
+| TS-02 | NF-06 | Netzwerkabhängigkeit prüfen | Quellcodeprüfung fand keine Netzwerkbibliothek oder HTTP-Aufrufe in den relevanten Modulen | 28.11.2026; Quellcodeprüfung; Automatisierte Prüfung | Statische Prüfung bestanden |
+| TS-03 | FA-19, NF-09 | Klassen und Modulgrenzen prüfen | Quellcodeprüfung und Importprüfung bestätigten `Vokabel`, `VocaLearnGUI`, Datenbank- und Professor-Funktionen; keine vollständige Laufzeittestreihe für alle Modulgrenzen dokumentiert. | 28.11.2026; Windows 10, Python 3.13.14, Tk 8.6.15; Quellcodeprüfung | Statische Prüfung mit Importprüfung bestanden |
+| TU-01 | NF-03 | Benutzerfreundlichkeit, Übersichtlichkeit, Navigation und Bedienung im Hauptfenster beurteilen | Valentino und Erduan prüften die vier Kriterien manuell und beurteilten sie positiv. | 28.11.2026; Hauptfenster; manuelle Prüfung durch Valentino und Erduan | Manuelle Prüfung bestanden |
+| TU-02 | NF-04 | Rückmeldung bei ungültiger Eingabe | Leere Eingabe zeigte verständliche Meldung | 28.11.2026; Windows 10, Python 3.13.14, Tk 8.6.15; Automatisierte Prüfung | Vollständige Prüfung bestanden |
+| TP-01 | NF-05 | Start aus anderem Arbeitsverzeichnis | Datenbankpfad wurde absolut und relativ zum Modulverzeichnis geprüft; ein vollständiger GUI-/CLI-Start aus einem fremden Arbeitsverzeichnis ist nicht dokumentiert. | 28.11.2026; Quellcodeprüfung; Automatisierte Prüfung | Statische Teilprüfung bestanden |
+| TN-01 | NF-07 | Schreib-/Löschtests isolieren | Temporäres Verzeichnis verwendet; Produktivdateien ausserhalb | 28.11.2026; Windows 10, Python 3.13.14, Tk 8.6.15; Automatisierte Prüfung | Vollständige Prüfung bestanden |
+| TG-01 | NF-08 | Ungültige Profil- und Vokabel-JSON | Profil lieferte Standardwerte; Vokabel-JSON löste unbehandelten `json.JSONDecodeError` aus. Als akzeptierte technische Einschränkung dokumentiert. | 28.11.2026; Windows 10, Python 3.13.14, Tk 8.6.15; Automatisierte Prüfung | Nicht bestanden |
 
 Die formelle Benutzerabnahme durch das Projektteam und Thomas Benz steht noch bevor. Implementiert, getestet und abgenommen bleiben getrennte Status.
 
@@ -535,10 +537,13 @@ Zukünftig stehen noch die Abschlusspräsentation, die Live-Demonstration, die s
 
 # 8. Projekttagebuch
 
-Die Entwicklungseinträge beruhen auf den Git-Commits; Dokumentations- und Testaktivitäten sind ohne Commit-IDs ergänzt. Sitzungen und Arbeitszeiten sind nicht Teil des Protokolls.
+Die Entwicklungseinträge beruhen auf Git-Commits. Organisatorische, methodische, qualitätssichernde und dokumentarische Tätigkeiten werden nachweisbaren Projektdaten zugeordnet.
+
+## Entwicklungsaktivitäten
 
 | Datum | Person | Tätigkeit und technisches Ergebnis |
 |---|---|---|
+| 31.10.2026 | Valentino | Projektstart mit Initial-Commit (`48e848c`) und ergänztem Datei-Upload (`f847ee1`) |
 | 31.10.2026 | Erduan | Kategorieauswahl korrigiert (`8589a8c`, `vocalearn.py`) |
 | 31.10.2026 | Valentino | GUI-Datei erstellt (`b52bf15`) |
 | 31.10.2026 | Erduan | GUI integriert und angepasst (`c07edb9`, `2b740e7`) |
@@ -552,31 +557,76 @@ Die Entwicklungseinträge beruhen auf den Git-Commits; Dokumentations- und Testa
 | 05.11.2026 | Erduan | Profil, XP und Levels integriert (`bdfea8e`) |
 | 05.11.2026 | Erduan | Professor Voci ergänzt (`e1d3d8a`) |
 | 05.11.2026 | Erduan | Animation und Lernreaktionen ergänzt (`2c1916f`) |
-| 28.11.2026 | Projektteam | HERMES-Dokumentation und Ziele abgeschlossen; Risikoanalyse bestätigt; automatisierte Tests mit isolierten Daten ergänzt; Lessons Learned, README-Kürzung und Qualitätskontrolle abgeschlossen. |
-| 28.11.2026 | Valentino | TS-01 manuell auf einem MacBook geprüft; die Anwendung funktionierte einwandfrei. |
-| 28.11.2026 | Valentino und Erduan | TU-01 manuell geprüft: Benutzerfreundlichkeit, Übersichtlichkeit, Navigation und Bedienung im Hauptfenster positiv beurteilt. |
-| 28.11.2026 | Projektteam | Abschliessende Dokumentationskorrekturen durchgeführt: Meilensteine, Projektabschluss, Datensicherung sowie die isolierten GUI- und Neustartprüfungen TF-02 und TI-02 dokumentiert. |
+
+## Projektorganisation, Qualitätssicherung und Dokumentation
+
+| Datum | Person | Tätigkeit und Ergebnis |
+|---|---|---|
+| 28.11.2026 | Valentino und Erduan | Projektziele und Soll-Ist-Vergleich dokumentiert; technische Umsetzung von formeller Abnahme abgegrenzt |
+| 28.11.2026 | Projektteam | Variantenbewertung als Nutzwertanalyse mit den Gesamtnutzwerten 4.00, 4.40 und 3.00 dokumentiert |
+| 28.11.2026 | Valentino und Erduan | Risikobewertung für R-01 bis R-08 bestätigt und erwartete Restrisiken festgehalten |
+| 28.11.2026 | Projektteam | HERMES-Szenario, hybride Vorgehensweise und projektspezifisches Tailoring methodisch eingeordnet |
+| 28.11.2026 | Valentino und Erduan | Rollenmodell, Arbeitspakete und 21 Meilensteine dokumentiert |
+| 28.11.2026 | Projektteam | ISDS-Konzept mit Schutzbedarf, Datenschutzangaben und dokumentierter Sicherungsempfehlung ergänzt |
+| 28.11.2026 | Projektteam | Datenmigration und Datenübernahme anhand der kompatiblen JSON-Struktur bewertet; keine Migration als durchgeführt ausgewiesen |
+| 28.11.2026 | Projektteam | 27 Testfälle mit dokumentierter Testphase und isolierten Daten ergänzt; 21 vollständige, 1 manuelle, 2 statische und 2 teilweise bestandene Prüfungen sowie 1 nicht bestandene Prüfung |
+| 28.11.2026 | Valentino | TS-01 manuell auf einem MacBook geprüft; die Anwendung funktionierte einwandfrei |
+| 28.11.2026 | Valentino und Erduan | TU-01 manuell geprüft; Benutzerfreundlichkeit, Übersichtlichkeit, Navigation und Bedienung wurden positiv beurteilt |
+| 28.11.2026 | Projektteam | TF-02 und TI-02 mit isolierten Daten nachgeprüft; GUI-Tabelle und vollständiger GUI-Neustart bestätigt |
+| 28.11.2026 | Valentino und Erduan | Interne HERMES-Freigaben MS-01, MS-02, MS-10 und MS-16 gemeinsam bestätigt |
+| 28.11.2026 | Valentino und Erduan | Persönliche und gemeinsame Lessons Learned sowie zukünftige Verbesserungspotenziale dokumentiert |
+| 28.11.2026 | Projektteam | README auf Meilensteine, Anforderungen, Teststatistik, Querverweise und Mermaid-Diagramme geprüft |
+| 28.11.2026 | Valentino | Projektdokumentation und Testprotokoll finalisiert (`a2987cd`) |
+| 28.11.2026 | Valentino | HERMES-Projektdokumentation finalisiert (`11b101e`) |
 
 # 9. Lessons Learned
 
 ## Valentino
 
-**Beiträge:** Ich entwickelte mit Tkinter die GUI-Grundstruktur und die grafische Vokabelverwaltung mit Hinzufügen, Anzeigen, Nummerierung, Speichern und Löschen.
+**Persönlicher Beitrag**
 
-**Herausforderungen und Erkenntnisse:** Die Entwicklung der GUI unter Windows erforderte eine klare Abstimmung von Widgets, Navigation und Datenzugriff. Dabei vertiefte ich mein Verständnis objektorientierter GUI-Strukturen und lernte, dass Datenzugriff und Benutzeroberfläche früh zusammen betrachtet werden müssen.
+Ich entwickelte mit Tkinter die GUI-Grundstruktur und die grafische Vokabelverwaltung mit Hinzufügen, Anzeigen, Nummerierung, Speichern und Löschen.
 
-**Verbesserungsmöglichkeiten:** Zukünftig würde ich eine Testplanung noch enger mit der GUI-Entwicklung verknüpfen und Eingabefehler sowie Datenhaltung bereits in frühen Entwicklungsschritten systematisch prüfen.
+**Herausforderungen und Tiefpunkte**
+
+Die Umstellung der bestehenden Terminalanwendung auf eine grafische Benutzeroberfläche stellte mich vor gestalterische und technische Herausforderungen. Besonders die Verknüpfung der grafischen Vokabelverwaltung mit der bestehenden Datenhaltung war schwierig.
+
+**Erkenntnisse**
+
+Ich erkannte, dass Benutzeroberfläche, Datenhaltung und objektorientierte Programmierung frühzeitig aufeinander abgestimmt werden müssen.
+
+**Zukünftige Verbesserungen**
+
+Ich würde systematische Tests bereits während der Entwicklung durchführen, um Eingabefehler und Datenhaltung früher zu prüfen.
 
 ## Erduan
 
-**Beiträge:** Ich integrierte die Lernfunktionen, Ein-Fenster-Navigation, Statistik, Profil, XP/Levels und Professor Voci in die grafische Benutzeroberfläche.
+**Persönlicher Beitrag**
 
-**Herausforderungen und Erkenntnisse:** Durch diese Integration vertiefte ich meine Kenntnisse in der objektorientierten Programmierung und in der Verwaltung von Anwendungszuständen. Besonders die Umsetzung des Profil- und Levelsystems sowie die Animation von Professor Voci verdeutlichten die Bedeutung einer strukturierten Programmarchitektur.
+Ich integrierte die Lernfunktionen in ein gemeinsames Hauptfenster und ergänzte die Ein-Fenster-Navigation sowie Statistik, Profil, XP/Levels und Professor Voci.
 
-**Verbesserungsmöglichkeiten:** Bei zukünftigen Projekten würde ich die Testplanung früher berücksichtigen und die einzelnen Komponenten bereits während der Entwicklung systematisch prüfen.
+**Herausforderungen und Tiefpunkte**
+
+Die Verwaltung der verschiedenen Anwendungszustände sowie die Integration des Profil- und Levelsystems und der Animation von Professor Voci waren besonders anspruchsvoll.
+
+**Erkenntnisse**
+
+Ich erkannte, dass eine strukturierte Softwarearchitektur die Integration komplexerer Funktionen erleichtert.
+
+**Zukünftige Verbesserungen**
+
+Ich würde einzelne Komponenten bereits während der Entwicklung systematisch prüfen.
 
 ## Gemeinsame Erkenntnisse
 
-Die klare Aufgabenverteilung im Zweierteam ermöglichte eigenverantwortliches Arbeiten bei gemeinsamer Integration. Die Wiederverwendung bestehender Vokabel- und Datenkomponenten verkürzte die Umsetzung und bestätigte den Nutzen objektorientierter Programmierung sowie modularer Architektur. Git und GitHub unterstützten die gemeinsame Versionsverwaltung.
+**Höhepunkte**
 
-HERMES 2022 half, Initialisierung, Konzept, Realisierung, Einführung und Abschluss einzuordnen; das Tailoring reduzierte unnötige administrative Dokumente auf die projektgerechte README-Dokumentation. Für zukünftige Projekte wäre eine frühere systematische Testplanung sinnvoll. Frühere Modul- oder Unit-Testläufe sind nicht nachgewiesen. Bekannte technische Einschränkungen und der Teststand sind in Kapitel 5 und 6 dokumentiert; spätere Verbesserungen sind im aktuellen Umfang nicht vorgesehen.
+Wir konnten die bestehende Terminalanwendung erfolgreich zu einer funktionsfähigen grafischen Desktopanwendung weiterentwickeln. Die klare Aufgabenverteilung ermöglichte eigenverantwortliches Arbeiten bei gemeinsamer Integration. Die Wiederverwendung bestehender Vokabel- und Datenkomponenten bestätigte den Nutzen objektorientierter Programmierung und modularer Architektur.
+
+**Tiefpunkte**
+
+Wir mussten feststellen, dass die systematische Testplanung und einzelne HERMES-Elemente zu spät ausgearbeitet wurden. Git und GitHub unterstützten die gemeinsame Versionsverwaltung, ersetzten jedoch keine frühzeitig integrierte Projekt- und Qualitätssicherung.
+
+**Verbesserungen**
+
+Wir werden Projektplanung, Dokumentation und Qualitätssicherung künftig von Projektbeginn an parallel zur Entwicklung durchführen. HERMES 2022 half uns, Initialisierung, Konzept, Realisierung, Einführung und Abschluss einzuordnen; die gemeinsame README-Dokumentation reduzierte unnötige administrative Einzeldokumente.
