@@ -112,11 +112,11 @@ HERMES wird für das Zweierteam und die begrenzte Projektkomplexität angepasst.
 
 ## Meilensteine
 
-MS-03 bis MS-09 stammen aus Git-Daten, ohne rückwirkende Solltermine. MS-11 bis MS-15 wurden am 28.11.2026 abgeschlossen; MS-12 blieb mit dokumentierten Einschränkungen abgeschlossen. MS-01, MS-02, MS-10 und MS-16 wurden am 28.11.2026 intern bestätigt. MS-21 bleibt offen. Die übrigen Vorschlagstermine und die Präsentation am 15.01.2027 sind als geplant beziehungsweise bestätigt gekennzeichnet.
+MS-03 bis MS-09 stammen aus Git-Daten, ohne rückwirkende Solltermine. MS-11 bis MS-15 wurden am 28.11.2026 abgeschlossen; MS-12 blieb mit dokumentierten Einschränkungen abgeschlossen. MS-01, MS-02, MS-10 und MS-16 wurden am 28.11.2026 intern freigegeben. MS-21 bleibt offen. Die übrigen Vorschlagstermine und die Präsentation am 15.01.2027 sind als geplant beziehungsweise bestätigt gekennzeichnet.
 
 | ID | Beschreibung | Solltermin | Ist-Termin | Verantwortlichkeit | Status |
 |---|---|---|---|---|---|
-| MS-01 | Projektfreigabe (Initialisierung) | – | 28.11.2026 | Projektteam intern; Thomas Benz Auftraggeber, Betreuung und Bewertung | Intern bestätigt |
+| MS-01 | Projektfreigabe (Initialisierung) | – | 28.11.2026 | Projektteam intern; Thomas Benz Auftraggeber, Betreuung und Bewertung | Intern freigegeben |
 | MS-02 | Phasenfreigabe Konzept | – | 28.11.2026 | Projektteam intern; Thomas Benz Auftraggeber, Betreuung und Bewertung | Intern freigegeben |
 | MS-03 | Projektbasis und Datenbestand vorhanden | – | 31.10.2026 | Beide | Erreicht |
 | MS-04 | Erste GUI-Datei erstellt | – | 31.10.2026 | Valentino | Erreicht |
@@ -144,7 +144,7 @@ Die HERMES-Freigaben unterscheiden interne Teamentscheidungen von der abschliess
 
 | Entscheidungspunkt | Voraussetzung für die Freigabe | Entscheidungsverantwortlichkeit | Freigabestatus |
 |---|---|---|---|
-| MS-01 Projektfreigabe (Initialisierung) | Projektauftrag, Projektziele und Projektumfang sind festgehalten. | Intern: Valentino und Erduan bestätigen gemeinsam. | Am 28.11.2026 intern bestätigt; keine formelle Freigabe durch den Dozenten. |
+| MS-01 Projektfreigabe (Initialisierung) | Projektauftrag, Projektziele und Projektumfang sind festgehalten. | Intern: Valentino und Erduan geben gemeinsam frei. | Am 28.11.2026 intern freigegeben; keine formelle Freigabe durch den Dozenten. |
 | MS-02 Phasenfreigabe Konzept | Funktionale und nichtfunktionale Anforderungen, Softwarearchitektur, Datenhaltung und ISDS-Konzept sind dokumentiert und geprüft. | Intern: Valentino und Erduan geben gemeinsam frei. | Am 28.11.2026 intern freigegeben; keine formelle Freigabe durch den Dozenten. |
 | MS-10 Freigabe Realisierung | Technische Umsetzung ist abgeschlossen; dokumentierte Testergebnisse und bekannte technische Einschränkungen sind berücksichtigt. | Intern: Valentino und Erduan geben gemeinsam frei. | Am 28.11.2026 intern freigegeben; keine formelle Freigabe durch den Dozenten. |
 | MS-16 Freigabe Einführung | Anwendung, Benutzeranleitung und Projektdokumentation sind für die Einführung bereit. | Intern: Valentino und Erduan geben gemeinsam frei. | Am 28.11.2026 intern freigegeben; abschliessende formelle Abnahme steht aus. |
@@ -573,7 +573,7 @@ Die Entwicklungseinträge beruhen auf Git-Commits. Organisatorische, methodische
 | 28.11.2026 | Valentino | TS-01 manuell auf einem MacBook geprüft; die Anwendung funktionierte einwandfrei |
 | 28.11.2026 | Valentino und Erduan | TU-01 manuell geprüft; Benutzerfreundlichkeit, Übersichtlichkeit, Navigation und Bedienung wurden positiv beurteilt |
 | 28.11.2026 | Projektteam | TF-02 und TI-02 mit isolierten Daten nachgeprüft; GUI-Tabelle und vollständiger GUI-Neustart bestätigt |
-| 28.11.2026 | Valentino und Erduan | Interne HERMES-Freigaben MS-01, MS-02, MS-10 und MS-16 gemeinsam bestätigt |
+| 28.11.2026 | Valentino und Erduan | Interne HERMES-Freigaben MS-01, MS-02, MS-10 und MS-16 gemeinsam intern freigegeben |
 | 28.11.2026 | Valentino und Erduan | Persönliche und gemeinsame Lessons Learned sowie zukünftige Verbesserungspotenziale dokumentiert |
 | 28.11.2026 | Projektteam | README auf Meilensteine, Anforderungen, Teststatistik, Querverweise und Mermaid-Diagramme geprüft |
 | 28.11.2026 | Valentino | Projektdokumentation und Testprotokoll finalisiert (`a2987cd`) |
